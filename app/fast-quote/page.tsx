@@ -3,7 +3,8 @@
 import React, { useState, useEffect, Suspense } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
+import { useUrlParams } from '@/components/UrlParams';
 import { 
   CheckCircle2, 
   ShieldCheck, 
@@ -25,7 +26,7 @@ const Testimonials = dynamic(() => import('../../components/Testimonials'), { ss
 
 function FastQuoteContent() {
   const router = useRouter();
-  const searchParams = useSearchParams();
+  const [searchParams, urlReader] = useUrlParams();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
   const [loadVideo, setLoadVideo] = useState(false);
@@ -200,6 +201,7 @@ function FastQuoteContent() {
 
   return (
     <div className="min-h-screen font-sans bg-slate-50">
+      {urlReader}
       <Header />
       
       <section className="relative pt-36 pb-16 sm:pb-20 lg:pt-48 lg:pb-24 overflow-hidden bg-slate-900 min-h-[100dvh] flex items-center">
@@ -501,7 +503,7 @@ function FastQuoteContent() {
                             Duluth, GA 30097, United States
                         </p>
                         <a 
-                            href="https://maps.google.com/?q=AGS+STONES+%26+CABINETS,+4579+Abbotts+Bridge+Rd+Suite+-10,+Duluth,+GA+30097,+United+States"
+                            href="https://www.google.com/maps?cid=674708942226872560"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="text-orange-500 font-bold uppercase tracking-widest text-xs flex items-center gap-2 hover:text-orange-600 transition-colors w-max"

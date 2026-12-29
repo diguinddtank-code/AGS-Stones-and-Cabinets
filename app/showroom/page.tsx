@@ -5,30 +5,31 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronRight, ArrowRight, CheckCircle2, ChevronLeft, ShieldCheck, MapPin } from "lucide-react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
+import { useUrlParams } from "@/components/UrlParams";
 
 // Data
 const areas = [
-  { id: "kitchen", title: "Kitchen", subtitle: "Countertops & Islands", img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1600" },
-  { id: "bathroom", title: "Bathroom", subtitle: "Vanities & Showers", img: "https://images.unsplash.com/photo-1584622781564-1d987ba4a98c?q=80&w=1600" },
+  { id: "kitchen", title: "Kitchen", subtitle: "Countertops & Islands", img: "/images/projects/kitchen-navy-cabinets-pendant-lighting-island-atlanta.jpg" },
+  { id: "bathroom", title: "Bathroom", subtitle: "Vanities & Showers", img: "/images/projects/bathroom-walnut-vanity-blue-quartzite-backsplash-atlanta.jpg" },
   { id: "outdoor", title: "Outdoor", subtitle: "BBQ & Patio", img: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=1600" },
   { id: "fireplace", title: "Fireplace", subtitle: "Surrounds & Hearths", img: "https://images.unsplash.com/photo-1600607686527-6fb886090705?q=80&w=1600" },
 ];
 
 const stones = [
-  { id: "white-quartz", title: "White Quartz", category: "Quartz", img: "https://images.unsplash.com/photo-1618220179428-22790b461013?q=80&w=800", bgProject: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb3?q=80&w=1600" },
-  { id: "calacatta", title: "Calacatta", category: "Quartz", img: "https://images.unsplash.com/photo-1596417743126-7243b6794689?q=80&w=800", bgProject: "https://images.unsplash.com/photo-1588854337221-4cfb638b9d36?q=80&w=1600" },
-  { id: "carrara", title: "Carrara", category: "Marble", img: "https://images.unsplash.com/photo-1582582494700-f8ce0b2f6b42?q=80&w=800", bgProject: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?q=80&w=1600" },
-  { id: "black-granite", title: "Black Granite", category: "Granite", img: "https://images.unsplash.com/photo-1598300056393-4aac492f3f0b?q=80&w=800", bgProject: "https://images.unsplash.com/photo-1600566753376-12c8ab7e5ce1?q=80&w=1600" },
+  { id: "white-quartz", title: "White Quartz", category: "Quartz", img: "/textures/stones/calacatta-laza-swatch.webp", bgProject: "/images/projects/kitchen-white-raised-panel-cabinets-black-appliances-atlanta.jpg" },
+  { id: "calacatta", title: "Calacatta", category: "Quartz", img: "/textures/stones/calacatta-gold-swatch.webp", bgProject: "/images/projects/kitchen-navy-cabinets-white-quartz-waterfall-island-atlanta.jpg" },
+  { id: "carrara", title: "Carrara", category: "Marble", img: "/textures/stones/carrara-mist-swatch.webp", bgProject: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?q=80&w=1600" },
+  { id: "black-granite", title: "Black Granite", category: "Granite", img: "/textures/stones/black-galaxy-swatch.webp", bgProject: "/images/projects/bathroom-black-granite-trough-sink-fabrication.jpg" },
 ];
 
 function ShowroomContent() {
   const router = useRouter();
-  const searchParams = useSearchParams();
+  const [searchParams, urlReader] = useUrlParams();
   const [step, setStep] = useState(0); // 0: Hero, 1: Area, 2: Stone, 3: Form
   const [selectedArea, setSelectedArea] = useState<string | null>(null);
   const [selectedStone, setSelectedStone] = useState<string | null>(null);
-  const [bgImage, setBgImage] = useState("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1600");
+  const [bgImage, setBgImage] = useState("/images/projects/kitchen-navy-cabinets-pendant-lighting-island-atlanta.jpg");
   
   const [formData, setFormData] = useState({ name: "", phone: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -174,6 +175,7 @@ function ShowroomContent() {
 
   return (
     <div className="fixed inset-0 bg-black text-white h-[100dvh] w-full overflow-hidden flex flex-col font-sans sm:bg-[#0a0a0a]">
+      {urlReader}
       
       {/* Desktop Wrapper specific styles to simulate app view on large screens, though focus is mobile */}
       <div className="relative w-full h-full max-w-[500px] mx-auto sm:h-[90dvh] sm:mt-[5dvh] sm:rounded-[40px] sm:overflow-hidden sm:ring-8 sm:ring-white/10 sm:shadow-2xl">
@@ -288,7 +290,7 @@ function ShowroomContent() {
                           className="w-[65vw] sm:w-[240px] shrink-0 snap-center rounded-[24px] overflow-hidden relative aspect-[4/5] border border-white/10 active:border-amber-500 transition-colors shadow-lg"
                           onClick={() => handleSelectArea(area)}
                         >
-                          <Image src={area.img} alt={area.title} fill className="object-cover" />
+                          <Image src={area.img} alt={area.title} fill sizes="240px" className="object-cover" />
                           <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
                           <div className="absolute bottom-5 left-5 right-5">
                              <h4 className="font-semibold text-lg">{area.title}</h4>
@@ -327,7 +329,7 @@ function ShowroomContent() {
                           onClick={() => handleSelectStone(stone)}
                         >
                           <div className="relative aspect-square w-full rounded-[16px] overflow-hidden border border-white/5 mb-3">
-                            <Image src={stone.img} alt={stone.title} fill className="object-cover" />
+                            <Image src={stone.img} alt={stone.title} fill sizes="240px" className="object-cover" />
                           </div>
                           <div className="flex-1 flex flex-col justify-end px-1 pb-1">
                              <span className="text-[10px] text-white/50 uppercase tracking-widest">{stone.category}</span>
@@ -374,7 +376,7 @@ function ShowroomContent() {
                            </div>
                            <div className="bg-amber-500/10 border border-amber-500/30 px-3 py-1.5 rounded-xl flex items-center gap-1.5">
                              <div className="w-4 h-4 rounded-full overflow-hidden relative">
-                               <Image src={stones.find(s=>s.id === selectedStone)?.img || ""} alt="" fill className="object-cover" />
+                               <Image src={stones.find(s=>s.id === selectedStone)?.img || ""} alt="" fill sizes="240px" className="object-cover" />
                              </div>
                              <span className="text-xs font-semibold text-amber-500">{stones.find(s=>s.id === selectedStone)?.title}</span>
                            </div>

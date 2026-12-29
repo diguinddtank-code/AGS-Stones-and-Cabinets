@@ -120,7 +120,7 @@ export function materialFaqs(prefix: MaterialPrefix, cityName: string): { q: str
     return [
       { q: 'Do granite countertops need to be sealed?', a: 'Yes. Granite is natural stone and slightly porous. We seal it at installation. Lighter colors should be resealed about once a year and dense dark granites every 3 to 5 years. If a few drops of water darken the stone within 15 minutes, it is time to reseal.' },
       { q: 'Can I put hot pans on granite?', a: 'Granite handles heat better than most countertop surfaces, so a hot pan set down briefly will not hurt it. For long contact, like a slow cooker, we still recommend a trivet.' },
-      { q: `How much do granite countertops cost in ${cityName}, GA?`, a: 'Price depends on the granite level (rarity), thickness and edge profile. Because we fabricate in our own Duluth shop, factory-direct pricing starts as low as $35/sqft installed for Level 1 granite. Exotic slabs cost more. Request a free estimate for an exact quote.' },
+      { q: `How much do granite countertops cost in ${cityName}, GA?`, a: 'Price depends on the granite level (rarity), thickness and edge profile. Because we fabricate in our own Duluth shop, factory-direct pricing usually runs $45 to $55/sqft installed for Level 1 granite, with some colors as low as $35. Exotic slabs cost more. Request a free estimate for an exact quote.' },
       { q: 'Can I choose my own granite slab?', a: `Yes. ${cityName} homeowners can visit our Duluth showroom and slab yard to pick the exact slab for their kitchen before we cut it.` },
     ];
   }
@@ -135,7 +135,7 @@ export function materialFaqs(prefix: MaterialPrefix, cityName: string): { q: str
   return [
     { q: `Granite or quartz: which is better for my ${cityName} kitchen?`, a: 'Pick granite if you want a one-of-a-kind natural stone that handles heat well and you do not mind resealing. Pick quartz if you want zero maintenance and a consistent color. You can compare both side by side in our Duluth showroom.' },
     { q: 'Which countertop material needs the least maintenance?', a: 'Quartz. It is non-porous and never needs sealing. Granite, quartzite and marble are natural stones that need periodic sealing.' },
-    { q: `How much do countertops cost in ${cityName}, GA?`, a: 'It depends on the material, square footage and edge profile. As a reference, factory-direct pricing starts as low as $35/sqft installed for Level 1 granite. Request a free estimate for an exact price on the material you like.' },
+    { q: `How much do countertops cost in ${cityName}, GA?`, a: 'It depends on the material, square footage and edge profile. As a reference, factory-direct pricing usually runs $45 to $55/sqft installed for Level 1 granite, with some colors as low as $35. Request a free estimate for an exact price on the material you like.' },
     { q: 'How long does countertop installation take?', a: 'Once we have your template, fabrication typically takes 3 to 5 days. Installation in your home is usually done in one day, often within 4 to 6 hours.' },
   ];
 }

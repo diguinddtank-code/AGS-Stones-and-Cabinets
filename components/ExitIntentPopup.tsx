@@ -42,6 +42,7 @@ const ExitIntentPopup: React.FC = () => {
         {/* Close Button */}
         <button 
           onClick={() => setIsOpen(false)}
+          aria-label="Close"
           className="absolute top-4 right-4 z-20 bg-black/10 hover:bg-black/20 p-2 rounded-full transition-colors"
         >
           <X size={20} className="text-gray-600" />

@@ -1,10 +1,11 @@
+import { og } from '@/lib/seo';
 import type { Metadata } from "next";
-import Script from "next/script";
 import HomeClient from "../components/HomeClient";
 
 export const metadata: Metadata = {
   title: "Quartz & Granite Countertops in Atlanta, GA | AGS Stones",
   description: "Looking for premium granite or quartz countertops? AGS Stones is your local factory-direct fabricator in Duluth, GA. Serving Atlanta, Alpharetta, and Roswell with flawless installation.",
+  ...og('', 'Quartz & Granite Countertops in Atlanta, GA | AGS Stones', 'Looking for premium granite or quartz countertops? AGS Stones is your local factory-direct fabricator in Duluth, GA. Serving Atlanta, Alpharetta, and Roswell with flawless installation.'),
   alternates: {
     canonical: "https://www.agsstonefabricators.com",
   },
@@ -33,7 +34,7 @@ const homeSchema = {
         "@id": "https://www.agsstonefabricators.com/#website"
       },
       "about": {
-        "@id": "https://www.agsstonefabricators.com"
+        "@id": "https://www.agsstonefabricators.com/#organization"
       },
       "description": "Looking for granite countertops near you? AGS Stones is your local factory-direct fabricator in Duluth, GA. Serving Atlanta, Alpharetta, and Roswell."
     }
@@ -43,7 +44,7 @@ const homeSchema = {
 export default function Home() {
   return (
     <>
-      <Script
+      <script
         id="home-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeSchema) }}

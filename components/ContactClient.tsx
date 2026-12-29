@@ -1,5 +1,6 @@
 'use client';
 
+import { MAP_EMBED } from '@/lib/business';
 import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -131,7 +132,7 @@ const ContactClient = () => {
                         <h4 className="text-primary font-medium mb-1">AGS Stones & Cabinets HQ</h4>
                         <p className="text-gray-500 text-sm font-light mb-2">4579 Abbotts Bridge Rd Suite -10<br/>Duluth, GA 30097</p>
                         <a 
-                          href="https://maps.google.com/?q=AGS+STONES+%26+CABINETS,+4579+Abbotts+Bridge+Rd+Suite+-10,+Duluth,+GA+30097,+United+States" 
+                          href="https://www.google.com/maps?cid=674708942226872560" 
                           target="_blank" 
                           rel="noopener noreferrer"
                           className="text-xs uppercase tracking-widest text-secondary hover:text-primary border-b border-secondary hover:border-primary transition-all pb-0.5 inline-flex items-center gap-1"
@@ -146,9 +147,8 @@ const ContactClient = () => {
                       <div>
                         <h4 className="text-primary font-medium mb-1">Operating Hours</h4>
                         <div className="text-gray-500 text-sm font-light space-y-1.5">
-                          <p className="flex justify-between w-48 border-b border-gray-100 pb-1"><span>Mon-Fri:</span> <span className="text-primary">9:00 AM - 6:00 PM</span></p>
-                          <p className="flex justify-between w-48 border-b border-gray-100 pb-1"><span>Saturday:</span> <span className="text-primary">10:00 AM - 4:00 PM</span></p>
-                          <p className="flex justify-between w-48 pb-1"><span>Sunday:</span> <span>Closed</span></p>
+                          <p className="flex justify-between w-48 border-b border-gray-100 pb-1"><span>Mon-Fri:</span> <span className="text-primary">8:00 AM - 6:00 PM</span></p>
+                          <p className="flex justify-between w-48 pb-1"><span>Sat-Sun:</span> <span>Closed</span></p>
                         </div>
                       </div>
                     </div>
@@ -159,7 +159,7 @@ const ContactClient = () => {
               {/* Map iFrame */}
               <div className="md:col-span-7 h-[500px] w-full rounded-3xl overflow-hidden border border-gray-100 relative group shadow-sm">
                 <iframe 
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3309.467866876543!2d-84.1756569234676!3d34.02874697316744!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88f598c467657571%3A0x6762332675667676!2s4579%20Abbotts%20Bridge%20Rd%20Suite%20-10%2C%20Duluth%2C%20GA%2030097!5e0!3m2!1sen!2sus!4v1709867543210!5m2!1sen!2sus" 
+                  src={MAP_EMBED} 
                   width="100%" 
                   height="100%" 
                   style={{ border: 0 }} 

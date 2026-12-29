@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useUrlParams } from '@/components/UrlParams';
 import { 
   CheckCircle2, Loader2, ArrowRight, ShieldCheck, Star, 
   User, Phone, Mail, Lock, ChevronLeft, MapPin, Zap, Calendar, XCircle, ChevronRight, Award, Shield
@@ -60,7 +60,7 @@ const CommercialIcon = ({ className }: { className?: string }) => (
 );
 
 function QuoteContent() {
-  const searchParams = useSearchParams();
+  const [searchParams, urlReader] = useUrlParams();
   const [step, setStep] = useState(1);
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   
@@ -261,6 +261,7 @@ function QuoteContent() {
 
   return (
     <div className="min-h-screen font-sans bg-slate-50">
+      {urlReader}
       <Header />
       
       <section className="relative pt-36 pb-16 sm:pb-20 lg:pt-48 lg:pb-24 overflow-hidden bg-slate-900 min-h-[100dvh] flex items-center">

@@ -1,59 +1,71 @@
 import React from 'react';
-import type { DesignId, EdgeProfile } from '@/lib/kitchenDesign/catalog';
+import type { DoorId, EdgeProfile, HoodId, LayoutId, PullId, SplashId } from '@/lib/kitchenDesign/catalog';
 
-// Small architectural plan diagrams for the layout cards.
-export function PlanIcon({ id, className }: { id: DesignId; className?: string }) {
-  const wall = 'currentColor';
+type P = { className?: string };
+const box = (className?: string) => ({ className, 'aria-hidden': true as const, fill: 'none', stroke: 'currentColor', strokeWidth: 1.3 });
+
+/** Floor plan: walls as a line, counters filled, the range marked. */
+export function PlanIcon({ id, island, className }: P & { id: LayoutId; island: boolean }) {
   return (
-    <svg viewBox="0 0 120 84" className={className} fill="none" aria-hidden="true">
-      <rect x="2" y="2" width="116" height="80" rx="3" stroke={wall} strokeOpacity="0.15" />
-      {id === 'buckhead' && (
-        <>
-          <rect x="8" y="8" width="84" height="13" rx="1.5" fill={wall} fillOpacity="0.85" />
-          <rect x="92" y="8" width="20" height="14" rx="1.5" fill={wall} fillOpacity="0.55" />
-          <rect x="8" y="21" width="13" height="36" rx="1.5" fill={wall} fillOpacity="0.85" />
-          <rect x="44" y="9.5" width="18" height="10" rx="1" fill="#ca8a04" />
-          <rect x="34" y="40" width="50" height="18" rx="2" fill="#ca8a04" fillOpacity="0.9" />
-          {[42, 59, 76].map((x) => <circle key={x} cx={x} cy="66" r="3.2" fill={wall} fillOpacity="0.35" />)}
-        </>
-      )}
-      {id === 'midtown' && (
-        <>
-          <rect x="8" y="8" width="40" height="14" rx="1.5" fill={wall} fillOpacity="0.55" />
-          <rect x="48" y="8" width="64" height="12" rx="1.5" fill={wall} fillOpacity="0.85" />
-          <rect x="72" y="9.5" width="16" height="9" rx="1" fill="#ca8a04" />
-          <rect x="40" y="40" width="64" height="18" rx="1" fill="#ca8a04" fillOpacity="0.9" />
-          {[48, 63, 80, 95].map((x) => <circle key={x} cx={x} cy="66" r="3.2" fill={wall} fillOpacity="0.35" />)}
-          <rect x="3" y="44" width="3" height="28" fill="#93c5fd" />
-        </>
-      )}
-      {id === 'estate' && (
-        <>
-          <rect x="8" y="8" width="104" height="12" rx="1.5" fill={wall} fillOpacity="0.85" />
-          <rect x="8" y="20" width="12" height="46" rx="1.5" fill={wall} fillOpacity="0.85" />
-          <rect x="100" y="20" width="12" height="14" rx="1.5" fill={wall} fillOpacity="0.85" />
-          <rect x="100" y="34" width="12" height="32" rx="1.5" fill={wall} fillOpacity="0.55" />
-          <rect x="9.5" y="34" width="9" height="16" rx="1" fill="#ca8a04" />
-          <rect x="50" y="9.5" width="20" height="9" rx="1" fill="#93c5fd" />
-          <rect x="42" y="38" width="36" height="17" rx="2" fill="#ca8a04" fillOpacity="0.9" />
-          {[48, 60, 72].map((x) => <circle key={x} cx={x} cy="63" r="3.2" fill={wall} fillOpacity="0.35" />)}
-        </>
-      )}
+    <svg viewBox="0 0 96 64" {...box(className)}>
+      <path d="M4 60V4h88v56" strokeOpacity=".35" />
+      <g fill="currentColor" stroke="none">
+        <path d="M7 7h82v11H7z" opacity=".9" />
+        {id !== 'straight' && <path d="M7 19h11v30H7z" opacity=".9" />}
+        {id === 'u' && <path d="M78 19h11v30H78z" opacity=".9" />}
+        {island && <path d={id === 'u' ? 'M32 33h32v13H32z' : 'M28 33h42v13H28z'} className="fill-secondary" />}
+      </g>
+      <path d="M41 7v11M55 7v11" stroke="#fff" />
     </svg>
   );
 }
 
-// Countertop edge cross-sections.
-export function EdgeIcon({ id, className }: { id: EdgeProfile; className?: string }) {
-  const p: Record<EdgeProfile, string> = {
-    eased: 'M4 10 H42 Q44 10 44 12 V22 Q44 24 42 24 H4 Z',
-    bevel: 'M4 10 H38 L44 16 V24 H4 Z',
-    bullnose: 'M4 10 H37 A7 7 0 0 1 37 24 H4 Z',
-    mitered: 'M4 6 H42 Q44 6 44 8 V28 Q44 30 42 30 H4 Z',
+/** Edge cross-sections, to scale with each other. */
+export function EdgeIcon({ id, className }: P & { id: EdgeProfile }) {
+  const d: Record<EdgeProfile, string> = {
+    eased: 'M2 12h41q3 0 3 3v9q0 2-2 2H2',
+    bevel: 'M2 12h36l8 8v6H2',
+    bullnose: 'M2 12h37a7 7 0 0 1 0 14H2',
+    ogee: 'M2 12h30v2c5 0 6 3 6 5s3 5 8 5v2H2',
+    mitered: 'M2 6h43q1 0 1 1v24q0 1-1 1h-9V16H2',
   };
+  return <svg viewBox="0 0 48 38" {...box(className)}><path d={d[id]} fill="currentColor" fillOpacity=".14" /></svg>;
+}
+
+export function DoorIcon({ id, className }: P & { id: DoorId }) {
   return (
-    <svg viewBox="0 0 48 36" className={className} aria-hidden="true">
-      <path d={p[id]} fill="currentColor" fillOpacity="0.18" stroke="currentColor" strokeWidth="1.4" />
+    <svg viewBox="0 0 32 44" {...box(className)}>
+      <path d="M2 2h28v40H2z" />
+      {id === 'shaker' && <path d="M8 8h16v28H8z" fill="currentColor" fillOpacity=".12" />}
+      {id === 'slim' && <path d="M4.5 4.5h23v35h-23z" fill="currentColor" fillOpacity=".12" />}
+      {id === 'raised' && <><path d="M7 7h18v30H7z" /><path d="M10.5 10.5h11v23h-11z" fill="currentColor" fillOpacity=".18" /></>}
     </svg>
   );
+}
+
+export function PullIcon({ id, className }: P & { id: PullId }) {
+  return (
+    <svg viewBox="0 0 44 20" {...box(className)}>
+      {id === 'bar' && <path d="M5 8h34M11 8v6M33 8v6" strokeWidth="2.6" strokeLinecap="round" />}
+      {id === 'square' && <path d="M7 14V7h30v7" strokeWidth="2.8" />}
+      {id === 'knob' && <><circle cx="11" cy="10" r="4.5" fill="currentColor" stroke="none" /><path d="M22 14a8 7 0 0 1 16 0z" fill="currentColor" stroke="none" /></>}
+      {id === 'none' && <path d="M4 7h36M4 13h36" strokeOpacity=".5" />}
+    </svg>
+  );
+}
+
+export function SplashIcon({ id, className }: P & { id: SplashId }) {
+  return (
+    <svg viewBox="0 0 48 38" {...box(className)}>
+      <path d="M2 33h44" strokeWidth="2.6" />
+      {id === 'curb' && <path d="M4 27h40v5H4z" fill="currentColor" fillOpacity=".18" />}
+      {id === 'slab' && <><path d="M4 14h40v18H4z" fill="currentColor" fillOpacity=".1" /><path d="M4 28c8-2 9-9 18-9s12-3 22-3" /></>}
+      {id === 'wall' && <><path d="M4 3h40v29H4z" fill="currentColor" fillOpacity=".1" /><path d="M24 3v29" strokeOpacity=".5" /><path d="M24 26c-7-2-8-12-19-15M24 26c7-2 8-12 19-15M24 15c-4-2-5-7-10-11M24 15c4-2 5-7 10-11" /></>}
+      {id === 'tile' && <path d="M4 14h40v18H4zM4 20h40M4 26h40M16 14v6M32 14v6M10 20v6M24 20v6M38 20v6M16 26v6M32 26v6" />}
+    </svg>
+  );
+}
+
+export function HoodIcon({ id, className }: P & { id: HoodId }) {
+  return <svg viewBox="0 0 48 38" {...box(className)}><path d={id === 'plaster' ? 'M18 3h12c0 14 3 19 10 23v7H8v-7c7-4 10-9 10-23z' : 'M18 3h12v18h10v11H8V21h10z'} fill="currentColor" fillOpacity=".12" /></svg>;
 }

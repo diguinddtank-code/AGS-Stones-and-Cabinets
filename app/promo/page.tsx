@@ -29,6 +29,7 @@ import {
   Layers,
   Box
 } from 'lucide-react';
+import { MAP_EMBED } from '@/lib/business';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Testimonials from '@/components/Testimonials';
@@ -322,7 +323,7 @@ export default function PromoPage() {
             className="absolute inset-0 w-full h-[130%] -top-[15%] z-0 pointer-events-none"
           >
             <Image 
-              src="https://kitchenandbathshop.com/wp-content/uploads/2020/11/5d7ff4ab763f7-scaled.jpg"
+              src="/images/hero/hero-kitchen-poster.jpg"
               alt="Custom Countertops & Cabinets in Atlanta, GA"
               fill
               className="object-cover min-h-screen opacity-60 brightness-90 contrast-105"
@@ -429,19 +430,13 @@ export default function PromoPage() {
                 {/* Official Google 5.0 Star Reviews Badge & Trust Platforms */}
                 <div style={{ animationDelay: '0.75s' }} className="promo-rise flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-2.5 pt-0.5 lg:pt-0.5 [@media(min-height:850px)]:lg:pt-1">
                   <a 
-                    href="https://www.google.com/search?q=AGS+Stones+and+Cabinets"
+                    href="https://www.google.com/maps?cid=674708942226872560"
                     target="_blank"
                     rel="noopener noreferrer" 
                     className="inline-flex items-center gap-2.5 bg-black/40 hover:bg-black/50 backdrop-blur-md border border-white/15 rounded-full pr-4 pl-1.5 py-1 transition-all group hover:scale-[1.02] cursor-pointer"
                   >
                     <div className="w-7 h-7 bg-white rounded-full flex items-center justify-center shadow-sm shrink-0">
-                      <Image 
-                        src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" 
-                        alt="Google Review" 
-                        className="w-4 h-4" 
-                        width={16} 
-                        height={16} 
-                      />
+                      <GoogleGLogo className="w-4 h-4" />
                     </div>
                     <div className="flex flex-col justify-center text-left">
                       <div className="flex items-center gap-1">
@@ -453,7 +448,7 @@ export default function PromoPage() {
                         </div>
                       </div>
                       <p className="text-[9px] font-medium text-gray-300 leading-none mt-0.5 group-hover:text-white transition-colors">
-                        120+ Excellent Reviews
+                        Read our Google reviews
                       </p>
                     </div>
                   </a>
@@ -876,7 +871,7 @@ export default function PromoPage() {
             style={{ y: useTransform(scrollYProgress, [0.5, 0.9], ["-20%", "20%"]) }}
             className="absolute inset-0 opacity-20 grayscale"
           >
-            <Image src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070&auto=format&fit=crop" fill alt="Stone Texture" className="object-cover" />
+            <Image src="/images/projects/kitchen-vaulted-ceiling-wood-beams-quartz-island-atlanta.jpg" fill sizes="100vw" alt="Kitchen with wood beams and a quartz island by AGS" className="object-cover" />
           </motion.div>
           <div className="absolute inset-0 bg-primary/80 mix-blend-multiply"></div>
           
@@ -959,7 +954,7 @@ export default function PromoPage() {
                   Duluth, GA 30097, United States
                 </p>
                 <a 
-                  href="https://maps.google.com/?q=AGS+STONES+%26+CABINETS,+4579+Abbotts+Bridge+Rd+Suite+-10,+Duluth,+GA+30097,+United+States" 
+                  href="https://www.google.com/maps?cid=674708942226872560" 
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group relative overflow-hidden bg-primary text-white font-bold py-4 px-8 md:py-5 md:px-10 rounded-full transition-all duration-500 hover:shadow-xl inline-flex items-center justify-center gap-3"
@@ -1040,7 +1035,7 @@ export default function PromoPage() {
                   Currently scheduling in Duluth &amp; Metro Atlanta
                 </div>
                 <iframe 
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d105955.0270034237!2d-84.34914101150428!3d34.02059363574005!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88f598c467657571%3A0x6762332675667676!2s4579%20Abbotts%20Bridge%20Rd%20Suite%20-10%2C%20Duluth%2C%20GA%2030097!5e0!3m2!1sen!2sus!4v1709867543210!5m2!1sen!2sus" 
+                  src={MAP_EMBED} 
                   width="100%" 
                   height="100%" 
                   style={{ border: 0 }} 

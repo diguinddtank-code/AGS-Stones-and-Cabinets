@@ -1,9 +1,10 @@
+import { og } from '@/lib/seo';
 import type { Metadata } from "next";
-import Script from "next/script";
 
 export const metadata: Metadata = {
   title: "Get a Free Quote | Granite Countertops & Custom Cabinets | AGS Stones",
   description: "Request a free, no-obligation estimate for your kitchen or bathroom remodel. Factory-direct pricing on granite, quartz, and custom cabinets in Atlanta & Duluth.",
+  ...og('/quote', 'Get a Free Quote | Granite Countertops & Custom Cabinets | AGS Stones', 'Request a free, no-obligation estimate for your kitchen or bathroom remodel. Factory-direct pricing on granite, quartz, and custom cabinets in Atlanta & Duluth.'),
   alternates: {
     canonical: "https://www.agsstonefabricators.com/quote",
   },
@@ -33,7 +34,7 @@ export default function QuoteLayout({
 }) {
   return (
     <>
-      <Script
+      <script
         id="quote-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(quoteSchema) }}

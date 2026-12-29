@@ -1,7 +1,9 @@
+import { breadcrumbs, og, ORG_ID, SITE } from '@/lib/seo';
 import type { Metadata } from "next";
-import Script from "next/script";
 import { notFound } from "next/navigation";
 import { services, ServiceDetail } from "@/lib/servicesData";
+import ShortAnswer from '@/components/ShortAnswer';
+import { cityMiles, offerFor, SERVICE_FACTS } from '@/lib/business';
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ServiceDynamicContent from "@/components/ServiceDynamicContent";
@@ -139,6 +141,11 @@ export async function generateStaticParams() {
   return params;
 }
 
+function baseImage(baseSlug: string, title: string) {
+  const s = services.find((x) => x.slug === baseSlug);
+  return s && { url: s.image.startsWith('/') ? `${SITE}${s.image}` : s.image, alt: `${title} by AGS Stones` };
+}
+
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const { city, prefix, mapping } = parseSlug(params.slug);
 
@@ -148,7 +155,10 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 
   const formattedCity = city.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
   const pageTitle = `${mapping.title} in ${formattedCity}, GA | Factory Direct | AGS Stones`;
-  const pageDesc = `Looking for a licensed ${mapping.title.toLowerCase()} contractor in ${formattedCity}? AGS Stones offers factory-direct pricing on custom fabrication and installation. Get a free estimate today.`;
+  const facts = SERVICE_FACTS[prefix];
+  // the parts that fit in a search result, most useful first
+  const pageDesc = [`${mapping.title} in ${formattedCity}, GA.`, `${facts.price}.`, `Made in our Duluth shop, about ${cityMiles(city)} miles away.`, 'Free estimate: (404) 952-4534.']
+    .reduce((text, part) => (text.length + part.length < 160 ? `${text} ${part}`.trim() : text), '');
 
   const canonicalSlug = `${prefix}-${city}-ga`;
 
@@ -159,14 +169,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     alternates: {
       canonical: `https://www.agsstonefabricators.com/${canonicalSlug}`,
     },
-    openGraph: {
-      title: pageTitle,
-      description: pageDesc,
-      url: `https://www.agsstonefabricators.com/${canonicalSlug}`,
-      siteName: 'AGS Stones & Cabinets',
-      locale: 'en_US',
-      type: 'website'
-    }
+    ...og(`/${canonicalSlug}`, pageTitle, pageDesc, baseImage(mapping.baseSlug, mapping.title)),
   };
 }
 
@@ -176,16 +179,17 @@ export async function generateMetadata({ params }: { params: { slug: string } })
  * the rest of the templated copy doesn't naturally use, and doubles as
  * visible content backing the FAQPage schema below.
  */
-function buildLocalFaqs(mapping: PrefixMapping, formattedCity: string) {
+function buildLocalFaqs(mapping: PrefixMapping, formattedCity: string, prefix: string) {
+  const facts = SERVICE_FACTS[prefix];
   const serviceLower = mapping.title.toLowerCase();
   return [
     {
       q: `How much does ${serviceLower} cost in ${formattedCity}, GA?`,
-      a: `Pricing depends on the material, square footage, and edge profile you choose. Because we fabricate everything factory-direct at our Duluth facility, most ${formattedCity} homeowners save 20-30% versus big-box retail pricing. Request a free in-home estimate for an exact quote.`,
+      a: `${facts.price}. The final number depends on the material, the size and the details. Because we make everything at our own Duluth shop, most ${formattedCity} homeowners save 20-30% versus big-box retail pricing. The free in-home estimate gives you an exact written price.`,
     },
     {
       q: `How long does ${serviceLower} installation take?`,
-      a: `Most projects in ${formattedCity} are templated within a few days of your estimate and installed within 1-2 weeks after your slab is selected, thanks to our in-house digital laser templating and fabrication.`,
+      a: `${facts.time}. In ${formattedCity} we usually measure within a few days of your estimate, and our own crew does the installation.`,
     },
     {
       q: `Are you a licensed countertop contractor serving ${formattedCity}, GA?`,
@@ -224,42 +228,27 @@ export default function Page({ params }: { params: { slug: string } }) {
     keywords: mapping.keywords
   };
 
+  const facts = SERVICE_FACTS[prefix];
+
   // Inject localized Service Schema for Google SEO & SGE
   const localServiceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
     "name": `${mapping.title} in ${formattedCity}, GA`,
     "serviceType": mapping.title,
-    "provider": {
-      "@type": "HomeAndConstructionBusiness",
-      "name": "AGS Stones & Cabinets",
-      "image": "https://www.agsstonefabricators.com/images/projects/kitchen-navy-cabinets-white-quartz-waterfall-island-atlanta.jpg",
-      "telephone": "+14049524534",
-      "priceRange": "$$",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "4579 Abbotts Bridge Rd Suite -10",
-        "addressLocality": "Duluth",
-        "addressRegion": "GA",
-        "postalCode": "30097",
-        "addressCountry": "US"
-      }
-    },
+    "url": `${SITE}/${params.slug}`,
+    "provider": { "@id": ORG_ID },
+    "offers": offerFor(prefix, `${SITE}/${params.slug}`),
     "areaServed": {
       "@type": "City",
       "name": formattedCity,
-      "addressRegion": "GA"
+      "containedInPlace": { "@type": "State", "name": "Georgia" }
     },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "5.0",
-      "reviewCount": "128"
-    },
-    "description": `Premium custom ${mapping.title.toLowerCase()} fabrication and installation services in ${formattedCity}, Georgia, by AGS Stones.`
+    "description": `${facts.what[0].toUpperCase()}${facts.what.slice(1)} for homes in ${formattedCity}, GA, from the AGS Stones shop in Duluth. ${facts.price}.`
   };
 
   const material = isMaterialPrefix(prefix) ? materialSection(prefix, city, formattedCity) : null;
-  const localFaqs = isMaterialPrefix(prefix) ? materialFaqs(prefix, formattedCity) : buildLocalFaqs(mapping, formattedCity);
+  const localFaqs = isMaterialPrefix(prefix) ? materialFaqs(prefix, formattedCity) : buildLocalFaqs(mapping, formattedCity, prefix);
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -272,20 +261,24 @@ export default function Page({ params }: { params: { slug: string } }) {
 
   return (
     <div className="font-sans text-gray-900 bg-[#0a0a0a] min-h-screen">
-      <Script
+      <script
         id={`slug-local-service-schema-${city}-${mapping.baseSlug}`}
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localServiceSchema) }}
       />
-      <Script
+      <script
         id={`slug-local-faq-schema-${city}-${mapping.baseSlug}`}
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs(['Services', '/services'], [`${mapping.title} in ${formattedCity}, GA`, `/${params.slug}`])) }}
+      />
       <Header />
       <main>
         <Suspense fallback={<div className="h-screen bg-[#0a0a0a] flex items-center justify-center text-white font-serif">Loading elegant local experience...</div>}>
-          <ServiceDynamicContent service={customizedService} cityOverride={city} />
+          <ServiceDynamicContent service={customizedService} cityOverride={city} facts={<ShortAnswer title={mapping.title} prefix={prefix} cityId={city} cityName={formattedCity} />} />
         </Suspense>
 
         {/* Material guide (countertops / granite / quartz pages only): plain

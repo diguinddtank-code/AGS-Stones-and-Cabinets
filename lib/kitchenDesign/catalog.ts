@@ -1,9 +1,9 @@
 // Catalog for the /kitchen-design 3D configurator.
-// Slab textures live in /public/textures/stones and are produced by
-// scripts/generate-textures.mjs. They are digital renditions of each
+// Slab textures live in /public/textures/stones (scripts/prepare-textures.py).
+// One file is one full 126" x 63" slab. They are digital renditions of each
 // stone's look, not photographs of a specific slab.
 
-export type StoneCategory = 'Quartz' | 'Quartzite' | 'Granite';
+export type StoneCategory = 'Quartz' | 'Quartzite' | 'Granite' | 'Marble';
 
 export interface Stone {
   id: string;
@@ -44,11 +44,15 @@ export const STONES: Stone[] = [
     blurb: 'White with flowing gray swirls. The movement of marble with the toughness of granite.' },
   { id: 'blue-pearl', name: 'Blue Pearl', category: 'Granite', tone: 'Dark', origin: 'Norway', tier: 2, baseColor: '#353a40',
     blurb: 'Blue-gray crystals with a pearly sheen that shifts as you move around it.' },
+  { id: 'arabescato', name: 'Arabescato', category: 'Marble', tone: 'Light', origin: 'Italy', tier: 4, baseColor: '#dcdcdc',
+    blurb: 'White islands wrapped in smoky gray. Real marble: it stays cool, needs sealing and will patina with use.' },
+  { id: 'calacatta-viola', name: 'Calacatta Viola', category: 'Marble', tone: 'Warm', origin: 'Italy', tier: 4, baseColor: '#d8cdc6',
+    blurb: 'Cream marble broken by burgundy veins. Bold on an island, beautiful when bookmatched on a wall.' },
 ];
 
 export const stoneById = (id: string) => STONES.find((s) => s.id === id) ?? STONES[0];
-export const stoneTexture = (id: string) => `/textures/stones/${id}.jpg`;
-export const stoneSwatch = (id: string) => `/textures/stones/${id}-swatch.jpg`;
+export const stoneTexture = (id: string, small = false) => `/textures/stones/${id}${small ? '-1280' : ''}.webp`;
+export const stoneSwatch = (id: string) => `/textures/stones/${id}-swatch.webp`;
 
 // ---------- cabinetry ----------
 export interface CabinetFinish {
@@ -66,8 +70,8 @@ export const CABINET_FINISHES: CabinetFinish[] = [
   { id: 'sage', name: 'Sage Green', kind: 'paint', color: '#8c9a83', roughness: 0.55 },
   { id: 'navy', name: 'Deep Navy', kind: 'paint', color: '#253246', roughness: 0.5 },
   { id: 'charcoal', name: 'Charcoal', kind: 'paint', color: '#35373a', roughness: 0.6 },
-  { id: 'walnut', name: 'Natural Walnut', kind: 'wood', color: '#ffffff', texture: '/textures/wood/walnut.jpg', roughness: 0.5 },
-  { id: 'rift-oak', name: 'Rift White Oak', kind: 'wood', color: '#ffffff', texture: '/textures/wood/rift-oak.jpg', roughness: 0.55 },
+  { id: 'walnut', name: 'Natural Walnut', kind: 'wood', color: '#ffffff', texture: '/textures/wood/walnut.webp', roughness: 0.5 },
+  { id: 'rift-oak', name: 'Rift White Oak', kind: 'wood', color: '#ffffff', texture: '/textures/wood/oak.webp', roughness: 0.55 },
 ];
 export const finishById = (id: string) => CABINET_FINISHES.find((f) => f.id === id) ?? CABINET_FINISHES[0];
 
@@ -79,11 +83,12 @@ export const HARDWARE: HardwareFinish[] = [
 ];
 export const hardwareById = (id: string) => HARDWARE.find((h) => h.id === id) ?? HARDWARE[0];
 
-export type EdgeProfile = 'eased' | 'bevel' | 'bullnose' | 'mitered';
+export type EdgeProfile = 'eased' | 'bevel' | 'bullnose' | 'ogee' | 'mitered';
 export const EDGES: { id: EdgeProfile; name: string; note: string }[] = [
   { id: 'eased', name: 'Eased', note: 'Clean, slightly softened square edge' },
   { id: 'bevel', name: 'Beveled', note: '45° chamfer that catches light' },
   { id: 'bullnose', name: 'Full Bullnose', note: 'Fully rounded, soft to the touch' },
+  { id: 'ogee', name: 'Ogee', note: 'Classic S-curve for traditional kitchens' },
   { id: 'mitered', name: 'Mitered 2½"', note: 'Thick, monolithic slab look' },
 ];
 
@@ -94,89 +99,114 @@ export const SURFACE_FINISHES: { id: SurfaceFinish; name: string; note: string }
   { id: 'leathered', name: 'Leathered', note: 'Textured, hides fingerprints' },
 ];
 
-// ---------- the three signature designs ----------
-export type DesignId = 'buckhead' | 'midtown' | 'estate';
-
-export interface CameraView { id: string; label: string; position: [number, number, number]; target: [number, number, number]; }
-
-export interface Design {
-  id: DesignId;
-  name: string;
-  style: string;
-  tagline: string;
-  description: string;
-  highlights: string[];
-  defaults: { stone: string; perimeter: string; island: string; hardware: string; edge: EdgeProfile; finish: SurfaceFinish };
-  views: CameraView[];
-}
-
-export const DESIGNS: Design[] = [
-  {
-    id: 'buckhead',
-    name: 'The Buckhead',
-    style: 'Modern Transitional',
-    tagline: 'L-shape · waterfall island · curved plaster hood',
-    description: 'A bright L-shaped kitchen built around a 9-foot waterfall island. Shaker cabinets, a two-tone island and a curved plaster hood with a brass band over a 48" pro range.',
-    highlights: ['9 ft waterfall island with prep sink', 'Full-height slab backsplash', 'Curved plaster hood with brass band', 'Glass-front uppers with interior lighting'],
-    defaults: { stone: 'calacatta-gold', perimeter: 'warm-white', island: 'navy', hardware: 'brass', edge: 'eased', finish: 'polished' },
-    views: [
-      { id: 'overview', label: 'Overview', position: [4.6, 2.9, 6.6], target: [-0.2, 1.0, 1.2] },
-      { id: 'island', label: 'Island', position: [2.3, 1.75, 4.3], target: [0, 0.85, 2.2] },
-      { id: 'range', label: 'Range wall', position: [0.4, 1.55, 2.9], target: [0, 1.45, 0] },
-      { id: 'detail', label: 'Stone detail', position: [1.95, 1.18, 3.15], target: [1.25, 0.86, 2.35] },
-    ],
-  },
-  {
-    id: 'midtown',
-    name: 'The Midtown',
-    style: 'Warm Contemporary',
-    tagline: 'Walnut · double waterfall · slab wall',
-    description: 'Clean lines and warm materials. Handle-free walnut cabinets, an appliance wall, floating shelves on a floor-to-ceiling stone wall and a double waterfall island in charcoal.',
-    highlights: ['Floor-to-ceiling stone feature wall', 'Handle-free walnut cabinets', 'Integrated wall ovens and column fridge', 'Linear suspended lighting'],
-    defaults: { stone: 'super-white', perimeter: 'walnut', island: 'charcoal', hardware: 'black', edge: 'mitered', finish: 'honed' },
-    views: [
-      { id: 'overview', label: 'Overview', position: [4.6, 2.7, 7.0], target: [0.4, 1.1, 1.0] },
-      { id: 'island', label: 'Island', position: [3.6, 1.6, 4.9], target: [1.3, 0.8, 2.3] },
-      { id: 'wall', label: 'Stone wall', position: [1.6, 1.6, 3.6], target: [1.5, 1.5, 0] },
-      { id: 'detail', label: 'Stone detail', position: [3.55, 1.12, 3.3], target: [2.85, 0.84, 2.35] },
-    ],
-  },
-  {
-    id: 'estate',
-    name: 'The Alpharetta Estate',
-    style: 'Classic Estate',
-    tagline: 'U-shape · inset cabinetry · farmhouse sink',
-    description: 'A timeless U-shaped kitchen with inset cabinets, a fireclay farmhouse sink under the window, an arched hood with corbels and a furniture-style white oak island.',
-    highlights: ['Inset cabinetry with beaded frames', 'Fireclay apron-front sink', 'Arched hood with corbels and pot filler', 'Furniture-style island on turned legs'],
-    defaults: { stone: 'taj-mahal', perimeter: 'sage', island: 'rift-oak', hardware: 'brass', edge: 'bevel', finish: 'polished' },
-    views: [
-      { id: 'overview', label: 'Overview', position: [-0.5, 3.0, 8.1], target: [0.1, 1.0, 1.4] },
-      { id: 'island', label: 'Island', position: [-1.2, 1.7, 4.7], target: [0, 0.8, 2.2] },
-      { id: 'sink', label: 'Sink & window', position: [0.2, 1.6, 2.6], target: [0, 1.2, 0] },
-      { id: 'range', label: 'Range', position: [0.4, 1.6, 1.9], target: [-2.4, 1.4, 1.9] },
-    ],
-  },
+// ---------- composition ----------
+export type LayoutId = 'straight' | 'l' | 'u';
+export const LAYOUTS: { id: LayoutId; name: string; note: string }[] = [
+  { id: 'straight', name: 'Straight', note: 'One wall, everything in reach' },
+  { id: 'l', name: 'L-shape', note: 'Two walls, open to the room' },
+  { id: 'u', name: 'U-shape', note: 'Three walls, most counter space' },
 ];
-export const designById = (id: DesignId) => DESIGNS.find((d) => d.id === id) ?? DESIGNS[0];
+
+export type DoorId = 'shaker' | 'slim' | 'slab' | 'raised';
+export const DOORS: { id: DoorId; name: string; note: string }[] = [
+  { id: 'shaker', name: 'Shaker', note: 'Flat panel, 2¾" frame' },
+  { id: 'slim', name: 'Slim shaker', note: 'Flat panel, thin frame' },
+  { id: 'slab', name: 'Slab', note: 'One smooth face' },
+  { id: 'raised', name: 'Raised panel', note: 'Beaded frame, classic' },
+];
+
+export type PullId = 'bar' | 'square' | 'knob' | 'none';
+export const PULLS: { id: PullId; name: string }[] = [
+  { id: 'bar', name: 'Round bar' },
+  { id: 'square', name: 'Squared' },
+  { id: 'knob', name: 'Knob & cup' },
+  { id: 'none', name: 'Handle-free' },
+];
+
+export type SplashId = 'curb' | 'tile' | 'slab' | 'wall';
+export const SPLASHES: { id: SplashId; name: string; note: string }[] = [
+  { id: 'slab', name: 'Full-height slab', note: 'Same stone, counter to cabinets' },
+  { id: 'wall', name: 'Bookmatched wall', note: 'Stone to the ceiling, mirrored at the range' },
+  { id: 'tile', name: 'Subway tile', note: 'Glazed 3 x 6 tile' },
+  { id: 'curb', name: '4" curb', note: 'Low stone return' },
+];
+
+export type HoodId = 'plaster' | 'box';
+export const HOODS: { id: HoodId; name: string }[] = [
+  { id: 'plaster', name: 'Curved plaster' },
+  { id: 'box', name: 'Metal box' },
+];
 
 export interface KitchenConfig {
-  design: DesignId;
+  layout: LayoutId;
+  hasIsland: boolean;
+  waterfall: boolean;
   stone: string;
+  finish: SurfaceFinish;
+  edge: EdgeProfile;
+  thickness: 2 | 3;
+  splash: SplashId;
+  door: DoorId;
   perimeter: string;
   island: string;
+  pull: PullId;
   hardware: string;
-  edge: EdgeProfile;
-  finish: SurfaceFinish;
-  thickness: 2 | 3;
+  hood: HoodId;
 }
 
-export const configFromDesign = (d: Design, keepStone?: string): KitchenConfig => ({
-  design: d.id,
-  stone: keepStone ?? d.defaults.stone,
-  perimeter: d.defaults.perimeter,
-  island: d.defaults.island,
-  hardware: d.defaults.hardware,
-  edge: d.defaults.edge,
-  finish: d.defaults.finish,
-  thickness: 3,
-});
+// ---------- starting points ----------
+export type DesignId = 'buckhead' | 'midtown' | 'estate';
+export interface Design { id: DesignId; name: string; style: string; tagline: string; config: KitchenConfig }
+
+export const DESIGNS: Design[] = [
+  { id: 'buckhead', name: 'The Buckhead', style: 'Modern Transitional', tagline: 'L-shape · waterfall island · curved plaster hood',
+    config: { layout: 'l', hasIsland: true, waterfall: true, stone: 'calacatta-gold', finish: 'polished', edge: 'eased', thickness: 3, splash: 'slab', door: 'shaker', perimeter: 'warm-white', island: 'navy', pull: 'bar', hardware: 'brass', hood: 'plaster' } },
+  { id: 'midtown', name: 'The Midtown', style: 'Warm Contemporary', tagline: 'Walnut · double waterfall · slab wall',
+    config: { layout: 'straight', hasIsland: true, waterfall: true, stone: 'super-white', finish: 'honed', edge: 'mitered', thickness: 3, splash: 'wall', door: 'slab', perimeter: 'walnut', island: 'charcoal', pull: 'none', hardware: 'black', hood: 'box' } },
+  { id: 'estate', name: 'The Alpharetta Estate', style: 'Classic Estate', tagline: 'U-shape · raised panel · farmhouse sink',
+    config: { layout: 'u', hasIsland: true, waterfall: false, stone: 'taj-mahal', finish: 'polished', edge: 'ogee', thickness: 3, splash: 'tile', door: 'raised', perimeter: 'sage', island: 'rift-oak', pull: 'knob', hardware: 'brass', hood: 'plaster' } },
+];
+
+// ---------- sharing and quote ----------
+const LISTS = {
+  layout: LAYOUTS, stone: STONES, finish: SURFACE_FINISHES, edge: EDGES, splash: SPLASHES, door: DOORS,
+  perimeter: CABINET_FINISHES, island: CABINET_FINISHES, pull: PULLS, hardware: HARDWARE, hood: HOODS,
+} as const;
+type ListKey = keyof typeof LISTS;
+const KEYS = Object.keys(LISTS) as ListKey[];
+
+/** Short code for the URL: one base-36 digit per choice, then the switches. */
+export const encodeConfig = (c: KitchenConfig) =>
+  KEYS.map((k) => (LISTS[k] as readonly { id: string }[]).findIndex((x) => x.id === c[k]).toString(36)).join('') +
+  (+c.hasIsland + 2 * +c.waterfall + 4 * +(c.thickness === 2)).toString(36);
+
+export function decodeConfig(code: string): KitchenConfig | null {
+  if (!/^[0-9a-z]{12}$/.test(code)) return null;
+  const out: Record<string, unknown> = {};
+  for (let i = 0; i < KEYS.length; i++) {
+    const item = LISTS[KEYS[i]][parseInt(code[i], 36)];
+    if (!item) return null;
+    out[KEYS[i]] = item.id;
+  }
+  const f = parseInt(code[11], 36);
+  if (f > 7) return null;
+  return { ...out, hasIsland: !!(f & 1), waterfall: !!(f & 2), thickness: f & 4 ? 2 : 3 } as unknown as KitchenConfig;
+}
+
+const nameOf = (k: ListKey, id: string) => (LISTS[k] as readonly { id: string; name: string }[]).find((x) => x.id === id)?.name ?? '';
+
+export function describe(c: KitchenConfig): { label: string; value: string }[] {
+  const s = stoneById(c.stone);
+  return [
+    { label: 'Kitchen', value: `${nameOf('layout', c.layout)}${c.hasIsland ? ' with island' : ''}` },
+    { label: 'Countertop', value: `${s.name} ${s.category}` },
+    { label: 'Finish & edge', value: `${nameOf('finish', c.finish)} · ${nameOf('edge', c.edge)}${c.edge === 'mitered' ? '' : ` · ${c.thickness} cm`}` },
+    { label: 'Waterfall ends', value: c.waterfall ? 'Yes' : 'No' },
+    { label: 'Backsplash', value: nameOf('splash', c.splash) },
+    { label: 'Cabinet doors', value: nameOf('door', c.door) },
+    { label: 'Perimeter cabinets', value: nameOf('perimeter', c.perimeter) },
+    ...(c.hasIsland ? [{ label: 'Island cabinets', value: nameOf('island', c.island) }] : []),
+    { label: 'Hardware', value: c.pull === 'none' ? `Handle-free, ${nameOf('hardware', c.hardware)} fixtures` : `${nameOf('pull', c.pull)}, ${nameOf('hardware', c.hardware)}` },
+    { label: 'Hood', value: nameOf('hood', c.hood) },
+  ];
+}

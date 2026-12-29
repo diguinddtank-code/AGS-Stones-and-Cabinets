@@ -2357,7 +2357,7 @@ export const blogContent: Record<string, BlogPost> = {
         </h2>
 
         <p className="text-gray-700 leading-relaxed mb-6">
-          To understand why quartz reacts to heat, you have to look inside its manufacturing composition. Unlike 100% natural stones like <Link href="/services/granite-countertops" className="text-primary font-semibold hover:underline">granite</Link> or <Link href="/blog/quartzite-vs-quartz-countertops-guide" className="text-primary font-semibold hover:underline">natural quartzite</Link>, engineered quartz is an industrial hybrid material:
+          To understand why quartz reacts to heat, you have to look inside its manufacturing composition. Unlike 100% natural stones like <Link href="/services/countertops" className="text-primary font-semibold hover:underline">granite</Link> or <Link href="/blog/quartzite-vs-quartz-countertops-guide" className="text-primary font-semibold hover:underline">natural quartzite</Link>, engineered quartz is an industrial hybrid material:
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
@@ -6664,7 +6664,7 @@ export const blogContent: Record<string, BlogPost> = {
           Method 4: Undermount vs. Vessel Sinks — Get Your Vanity Height Right
         </h2>
         <p className="text-gray-700 leading-relaxed mb-4">
-          Modern <Link href="/services/custom-cabinets" className="text-secondary font-semibold hover:underline">custom bathroom vanity cabinets</Link> are built at &quot;Comfort Height&quot; (34.5 to 36 inches finished countertop height), replacing outdated 30-inch 1980s builders-grade cabinets that force adults to stoop forward.
+          Modern <Link href="/services/cabinets" className="text-secondary font-semibold hover:underline">custom bathroom vanity cabinets</Link> are built at &quot;Comfort Height&quot; (34.5 to 36 inches finished countertop height), replacing outdated 30-inch 1980s builders-grade cabinets that force adults to stoop forward.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-6">

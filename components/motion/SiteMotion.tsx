@@ -2,12 +2,7 @@
 
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { SplitText } from 'gsap/SplitText';
-import Lenis from 'lenis';
-
-gsap.registerPlugin(ScrollTrigger, SplitText);
+import { loadMotion, enqueue, type Motion } from '@/lib/useMotion';
 
 // Site-wide motion layer, mounted once in app/layout.tsx.
 // - Lenis smooth scrolling on desktop (synced with ScrollTrigger).
@@ -26,16 +21,20 @@ const hydrated = (el: Element) => { for (const k in el) if (k.startsWith('__reac
 const isSkippable = (el: Element) => !!el.closest(OWN_ANIMATION) || el.hasAttribute(DONE);
 const belowFold = (el: Element) => el.getBoundingClientRect().top > window.innerHeight * 0.92;
 
+// Splitting a heading into words is costly, so do it when the visitor gets
+// within two screens of it; the scroll handler below rescans for the rest.
+const tooFar = (el: Element) => el.getBoundingClientRect().top > window.innerHeight * 3;
+
 const safe = <T,>(fn: (el: T) => void) => (el: T) => {
   try { fn(el); } catch (err) { if (process.env.NODE_ENV !== 'production') console.warn('[SiteMotion]', err, el); }
 };
 
-function setup(root: HTMLElement, ctx: gsap.Context): number {
+function setup(root: HTMLElement, ctx: gsap.Context, { gsap }: Motion, SplitText: typeof import('gsap/SplitText').SplitText): number {
   let added = 0;
   ctx.add(() => {
     // 1) display headings
     root.querySelectorAll<HTMLElement>('main h1, main h2, main h3').forEach(safe((h) => {
-      if (isSkippable(h) || !hydrated(h)) return;
+      if (isSkippable(h) || !hydrated(h) || tooFar(h)) return;
       h.setAttribute(DONE, ''); // evaluated once, animated or not
       const fs = parseFloat(getComputedStyle(h).fontSize);
       if (!belowFold(h) || fs < 26 || (h.textContent ?? '').length > 140) return;
@@ -69,7 +68,7 @@ function setup(root: HTMLElement, ctx: gsap.Context): number {
     // 2) large images: clip reveal on their rounded wrapper
     root.querySelectorAll<HTMLImageElement>('main section img').forEach(safe((img) => {
       const wrap = img.closest<HTMLElement>('.overflow-hidden');
-      if (!wrap || isSkippable(wrap) || !hydrated(wrap) || wrap.closest('[class*="marquee"],[class*="scroll"]') || !belowFold(wrap)) return;
+      if (!wrap || isSkippable(wrap) || !hydrated(wrap) || wrap.closest('[class*="marquee"],[class*="scroll"]') || !belowFold(wrap) || tooFar(wrap)) return;
       if (wrap.offsetHeight < 220 || wrap.offsetWidth < 220) return;
       wrap.setAttribute(DONE, '');
       added++;
@@ -122,17 +121,22 @@ export default function SiteMotion() {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const fine = window.matchMedia('(pointer: fine)').matches;
     if (reduce || !fine) return;
-    const lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 0.95, anchors: true, allowNestedScroll: true, prevent: (node) => !!node.closest?.('canvas,[data-lenis-prevent],[role="dialog"]') });
-    lenis.on('scroll', ScrollTrigger.update);
-    const raf = (t: number) => lenis.raf(t * 1000);
-    gsap.ticker.add(raf);
-    gsap.ticker.lagSmoothing(0);
-    // pause while a modal or the mobile menu locks the body
-    const mo = new MutationObserver(() => {
-      if (document.body.style.overflow === 'hidden') lenis.stop(); else lenis.start();
-    });
-    mo.observe(document.body, { attributes: true, attributeFilter: ['style'] });
-    return () => { mo.disconnect(); gsap.ticker.remove(raf); lenis.destroy(); };
+    let off = () => {}, dead = false;
+    Promise.all([loadMotion(), import('lenis')]).then(([{ gsap, ScrollTrigger }, { default: Lenis }]) => {
+      if (dead) return;
+      const lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 0.95, anchors: true, allowNestedScroll: true, prevent: (node) => !!node.closest?.('canvas,[data-lenis-prevent],[role="dialog"]') });
+      lenis.on('scroll', ScrollTrigger.update);
+      const raf = (t: number) => lenis.raf(t * 1000);
+      gsap.ticker.add(raf);
+      gsap.ticker.lagSmoothing(0);
+      // pause while a modal or the mobile menu locks the body
+      const mo = new MutationObserver(() => {
+        if (document.body.style.overflow === 'hidden') lenis.stop(); else lenis.start();
+      });
+      mo.observe(document.body, { attributes: true, attributeFilter: ['style'] });
+      off = () => { mo.disconnect(); gsap.ticker.remove(raf); lenis.destroy(); };
+    }).catch(() => {});
+    return () => { dead = true; off(); };
   }, []);
 
   // reveals, re-scanned as dynamic sections mount
@@ -140,22 +144,21 @@ export default function SiteMotion() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const main = document.querySelector('main');
     if (!main) return;
-    const ctx = gsap.context(() => {}, main);
+    let ctx: gsap.Context | undefined;
     let t: ReturnType<typeof setTimeout> | undefined;
-    let first: ReturnType<typeof setTimeout> | undefined;
-    let started = false;
-    const run = () => { if (setup(main, ctx) > 0) { ScrollTrigger.sort(); ScrollTrigger.refresh(); } };
+    let run = () => {};
+    let started = false, dead = false;
     const schedule = () => { if (!started) return; clearTimeout(t); t = setTimeout(run, 250); };
-    // Never touch server-rendered markup before React has hydrated it (lazy
-    // Suspense sections hydrate after their chunks arrive). Start once the
-    // page has loaded and the main thread is idle; everything we animate is
-    // below the fold, so nothing visibly pops.
-    const start = () => {
-      const go = () => { started = true; run(); };
-      const ric = (window as any).requestIdleCallback as ((cb: () => void, o?: { timeout: number }) => number) | undefined;
-      first = setTimeout(() => (ric ? ric(go, { timeout: 1500 }) : go()), 900);
-    };
-    if (document.readyState === 'complete') start(); else window.addEventListener('load', start, { once: true });
+    // Runs after the page has loaded and React has hydrated what is on it;
+    // everything we animate is below the fold, so nothing visibly pops.
+    Promise.all([loadMotion(), import('gsap/SplitText')]).then(([m, { SplitText }]) => {
+      if (dead) return;
+      m.gsap.registerPlugin(SplitText);
+      ctx = m.gsap.context(() => {}, main);
+      run = () => enqueue(m, () => !dead && setup(main, ctx!, m, SplitText) > 0);
+      started = true;
+      run();
+    }).catch(() => {});
     // only react to newly mounted elements (lazy sections), not text updates
     const mo = new MutationObserver((list) => { if (list.some((m) => Array.from(m.addedNodes).some((n) => n.nodeType === 1 && !(n as Element).closest?.('[data-gsap]')))) schedule(); });
     mo.observe(main, { childList: true, subtree: true });
@@ -163,7 +166,7 @@ export default function SiteMotion() {
     let last = 0;
     const onScroll = () => { const now = Date.now(); if (started && now - last > 500) { last = now; schedule(); } };
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('load', start); clearTimeout(first); clearTimeout(t); mo.disconnect(); ctx.revert(); main.querySelectorAll(`[${DONE}]`).forEach((el) => el.removeAttribute(DONE)); };
+    return () => { window.removeEventListener('scroll', onScroll); dead = true; clearTimeout(t); mo.disconnect(); ctx?.revert(); main.querySelectorAll(`[${DONE}]`).forEach((el) => el.removeAttribute(DONE)); };
   }, [pathname]);
 
   return null;

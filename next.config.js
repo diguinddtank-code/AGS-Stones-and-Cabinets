@@ -11,6 +11,8 @@ const nextConfig = {
   },
   images: {
     formats: ['image/avif', 'image/webp'],
+    // resized copies are kept for 31 days instead of being redone every minute
+    minimumCacheTTL: 2678400,
     remotePatterns: [
       { protocol: 'https', hostname: 'cdn.msisurfaces.com' },
       { protocol: 'https', hostname: 'terrastone.gallery' },
@@ -62,6 +64,8 @@ const nextConfig = {
     const cities = 'atlanta|duluth|alpharetta|roswell|johns-creek|suwanee|marietta|sandy-springs|buckhead';
     const services = 'countertops|granite-countertops|quartz-countertops|cabinets|outdoor-kitchens|kitchen-remodeling|bathroom-remodeling|vanity-tops|backsplash-tile';
     return [
+      // short link for the review request (texts, QR code): opens Google's review form
+      { source: '/review', destination: 'https://search.google.com/local/writereview?placeid=ChIJJVCbu56Z9YgR8Fg2TDUMXQk', statusCode: 302 },
       // custom-cabinets-{city}[-ga] merged into cabinets-{city}-ga (near-duplicate pages)
       { source: `/custom-cabinets-:city(${cities})`, destination: '/cabinets-:city-ga', statusCode: 301 },
       { source: `/custom-cabinets-:city(${cities})-ga`, destination: '/cabinets-:city-ga', statusCode: 301 },
@@ -77,6 +81,8 @@ const nextConfig = {
     return [
       { source: '/videos/:path*', headers: cache },
       { source: '/images/:path*', headers: cache },
+      { source: '/textures/:path*', headers: cache },
+      { source: '/models/:path*', headers: cache },
     ];
   },
   typescript: {

@@ -34,6 +34,7 @@ const blogSchema = {
       "url": "https://www.agsstonefabricators.com/blog",
       "publisher": {
         "@type": "HomeAndConstructionBusiness",
+        "@id": "https://www.agsstonefabricators.com/#organization",
         "name": "AGS Stones & Cabinets",
         "url": "https://www.agsstonefabricators.com"
       }

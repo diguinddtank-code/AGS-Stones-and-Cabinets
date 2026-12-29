@@ -25,7 +25,7 @@ const scrollToForm = (e: React.MouseEvent<HTMLAnchorElement>) => {
   form.scrollIntoView({ behavior: 'smooth', block: 'center' });
 };
 
-const ServiceConversionBlock: React.FC<{ service: ServiceDetail }> = ({ service }) => {
+const ServiceConversionBlock: React.FC<{ service: ServiceDetail; facts?: React.ReactNode }> = ({ service, facts }) => {
   const data = serviceConversion[service.slug];
   if (!data) return null;
   const serviceReviews = reviewsForService(service.slug, 3);
@@ -41,6 +41,8 @@ const ServiceConversionBlock: React.FC<{ service: ServiceDetail }> = ({ service 
       </div>
 
       <TrustBadges overlap={false} />
+
+      {facts}
 
       {/* Why AGS for this service */}
       <section className="pt-10 md:pt-14 pb-16 md:pb-20">

@@ -7,7 +7,7 @@ import Footer from './Footer';
 const PrivacyPolicyClient = () => {
   return (
     <div className="min-h-screen flex flex-col font-sans">
-      <Header />
+      <Header lightNav />
       
       <main className="flex-grow pt-20">
         <div className="container mx-auto px-4 py-16 max-w-4xl">

@@ -1,5 +1,6 @@
 'use client'; // Adicionado caso use Next.js
 
+import { MAP_EMBED } from '@/lib/business';
 import React from 'react';
 import { MapPin, Navigation } from 'lucide-react';
 import ContactForm from './ContactForm';
@@ -37,7 +38,7 @@ const Contact: React.FC = () => {
             {/* Map Container */}
             <div className="h-[300px] lg:h-[50%] relative w-full">
                 <iframe 
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3307.7479717757656!2d-84.17957488478635!3d34.03223198061213!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88f59f0f9b0b0b0b%3A0x1b0b0b0b0b0b0b0b!2s4579%20Abbotts%20Bridge%20Rd%2C%20Duluth%2C%20GA%2030097!5e0!3m2!1sen!2sus!4v1620000000000!5m2!1sen!2sus" 
+                    src={MAP_EMBED} 
                     width="100%" 
                     height="100%" 
                     style={{border:0, filter: 'grayscale(0%) contrast(1.1)'}} 
@@ -77,7 +78,7 @@ const Contact: React.FC = () => {
                         <p className="font-bold text-gray-800 text-sm">Mon-Fri: 8am - 6pm</p>
                      </div>
                      <a 
-                        href="https://maps.google.com/?q=AGS+STONES+%26+CABINETS,+4579+Abbotts+Bridge+Rd+Suite+-10,+Duluth,+GA+30097,+United+States" 
+                        href="https://www.google.com/maps?cid=674708942226872560" 
                         target="_blank" 
                         rel="noopener noreferrer"
                         className="flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-lg font-bold text-sm shadow hover:bg-gray-800 transition-colors"

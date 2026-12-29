@@ -1,10 +1,11 @@
+import { og } from '@/lib/seo';
 import type { Metadata } from "next";
-import Script from "next/script";
 import ContactClient from "../../components/ContactClient";
 
 export const metadata: Metadata = {
   title: "Contact Us | Free Granite & Cabinet Estimates | AGS Stones",
   description: "Get a free quote for your kitchen or bathroom project. Visit our showroom in Duluth, GA or contact us for an in-home consultation.",
+  ...og('/contact', 'Contact Us | Free Granite & Cabinet Estimates | AGS Stones', 'Get a free quote for your kitchen or bathroom project. Visit our showroom in Duluth, GA or contact us for an in-home consultation.'),
   alternates: {
     canonical: "https://www.agsstonefabricators.com/contact",
   },
@@ -15,7 +16,8 @@ const contactSchema = {
   "@type": "ContactPage",
   "mainEntity": {
     "@type": "HomeAndConstructionBusiness",
-    "name": "AGS Stones",
+    "@id": "https://www.agsstonefabricators.com/#organization",
+    "name": "AGS Stones and Cabinets",
     "telephone": "+14049524534",
     "email": "agsstonesandcabinets@gmail.com",
     "address": {
@@ -39,7 +41,7 @@ const contactSchema = {
 export default function Page() {
   return (
     <>
-      <Script
+      <script
         id="contact-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(contactSchema) }}

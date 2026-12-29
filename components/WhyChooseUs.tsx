@@ -2,11 +2,7 @@
 
 import React, { useRef } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+import { useMotion } from '@/lib/useMotion';
 
 // Each point pairs a problem homeowners run into with how AGS handles it.
 // Facts come from elsewhere on the site (ProcessTimeline, Faq, StoneGallery).
@@ -40,7 +36,7 @@ const points = [
 const WhyChooseUs: React.FC = () => {
   const root = useRef<HTMLElement>(null);
 
-  useGSAP(() => {
+  useMotion(({ gsap }) => {
     const mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       // years counter
@@ -59,7 +55,7 @@ const WhyChooseUs: React.FC = () => {
           .from(row.querySelector('.why-spec'), { x: 16, opacity: 0, duration: 0.6, ease: 'power3.out' }, '<');
       });
     });
-  }, { scope: root });
+  }, root);
 
   return (
     <section ref={root} id="why-us" className="relative z-20 bg-[#faf8f5] py-16 md:py-28">
@@ -69,8 +65,8 @@ const WhyChooseUs: React.FC = () => {
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-36">
               <p className="mb-5 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.24em] text-secondary">
-                <span className="h-px w-8 bg-secondary" /> The AGS Standard
-              </p>
+              <span className="h-px w-8 bg-secondary" /> The AGS Standard
+            </p>
               <h2 className="font-serif text-[2.1rem] font-medium leading-[1.08] text-primary sm:text-5xl lg:text-[3.4rem]">
                 Most countertop problems start before the stone reaches your kitchen.
               </h2>

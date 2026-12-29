@@ -2,6 +2,8 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 
+const CITIES = ['Atlanta', 'Duluth', 'Alpharetta', 'Roswell', 'Johns Creek', 'Suwanee', 'Marietta', 'Sandy Springs', 'Buckhead'];
+
 const Footer: React.FC = () => {
   return (
     <footer className="bg-primary text-gray-400 py-12 border-t border-gray-800 text-sm">
@@ -9,7 +11,7 @@ const Footer: React.FC = () => {
         <div className="grid md:grid-cols-4 gap-8 mb-12">
             <div className="col-span-1 md:col-span-1">
                  <Image 
-                    src="https://i.imgur.com/B0ZaBpN.png" 
+                    src="/images/brand/ags-logo.png" 
                     alt="AGS Stones & Cabinets Logo" 
                     className="h-20 w-auto mb-4 brightness-0 invert"
                     width={200}
@@ -30,6 +32,7 @@ const Footer: React.FC = () => {
                     <li><Link href="/" className="hover:text-secondary transition-colors">Home</Link></li>
                     <li><Link href="/about" className="hover:text-secondary transition-colors">About Us</Link></li>
                     <li><Link href="/services" className="hover:text-secondary transition-colors">Our Services</Link></li>
+                    <li><Link href="/countertop-prices" className="hover:text-secondary transition-colors">Countertop Prices</Link></li>
                     <li><Link href="/projects" className="hover:text-secondary transition-colors">Our Work</Link></li>
                     <li><Link href="/blog" className="hover:text-secondary transition-colors">Blog & Articles</Link></li>
                     <li><Link href="/kitchen-design" className="hover:text-secondary transition-colors">3D Kitchen Designer</Link></li>
@@ -69,47 +72,18 @@ const Footer: React.FC = () => {
                          <span className="text-secondary font-bold">Em:</span>
                          <a href="mailto:agsstonesandcabinets@gmail.com" className="min-w-0 break-all hover:text-white transition-colors">agsstonesandcabinets@gmail.com</a>
                     </div>
+                    <p>Monday to Friday, 8:00 AM to 6:00 PM</p>
+                    <p><a href="/review" rel="nofollow" className="border-b border-secondary pb-0.5 hover:text-white transition-colors">Review us on Google</a></p>
                 </address>
             </div>
         </div>
 
-        {/* 
-            SEO KEYWORD DIRECTORY 
-            This section semantically links the high-value keywords to the page content.
-            This drastically improves Ad Relevance and Quality Score for specific search terms.
-        */}
-        <div className="border-t border-gray-800 pt-8 mb-8">
-            <h5 className="text-xs font-bold text-gray-600 uppercase tracking-widest mb-4">Popular Searches & Services Directory</h5>
-            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-y-2 gap-x-4 text-[11px] text-gray-600">
-                {/* Kitchen & Cabinets */}
-                <span className="hover:text-gray-400 cursor-default">Kitchen cabinet makers</span>
-                <span className="hover:text-gray-400 cursor-default">Custom cabinets near me</span>
-                <span className="hover:text-gray-400 cursor-default">Kitchen remodel near me</span>
-                <span className="hover:text-gray-400 cursor-default">Cabinet installation</span>
-                <span className="hover:text-gray-400 cursor-default">Kitchen cabinet shop</span>
-                
-                {/* Bathroom */}
-                <span className="hover:text-gray-400 cursor-default">Bathroom renovation services</span>
-                <span className="hover:text-gray-400 cursor-default">Bathroom remodel near me</span>
-                <span className="hover:text-gray-400 cursor-default">Small bath remodel</span>
-                <span className="hover:text-gray-400 cursor-default">Bathroom vanity cabinets</span>
-                <span className="hover:text-gray-400 cursor-default">Shower remodeling</span>
+        <nav aria-label="Services by city" className="mb-8 grid gap-x-8 gap-y-3 border-t border-gray-800 pt-8 text-xs text-gray-500 md:grid-cols-2">
+          {([['Quartz countertops', 'quartz-countertops'], ['Custom cabinets', 'cabinets']] as const).map(([label, prefix]) => (
+            <p key={prefix} className="leading-6"><span className="mr-2 text-gray-400">{label} in</span>{CITIES.map((c) => <Link key={c} prefetch={false} href={`/${prefix}-${c.toLowerCase().replace(' ', '-')}-ga`} className="mr-3 inline-block hover:text-white">{c}</Link>)}</p>
+          ))}
+        </nav>
 
-                {/* Stone & Fabricators - HEAVY FOCUS ON 'NEAR ME' */}
-                <span className="hover:text-gray-400 cursor-default font-semibold text-gray-500">Granite countertops near me</span>
-                <span className="hover:text-gray-400 cursor-default">Granite fabricator near me</span>
-                <span className="hover:text-gray-400 cursor-default">Quartz fabricator near me</span>
-                <span className="hover:text-gray-400 cursor-default">Stone countertop installation</span>
-                <span className="hover:text-gray-400 cursor-default">Countertop installers near me</span>
-
-                {/* Showroom & Location */}
-                <span className="hover:text-gray-400 cursor-default">Kitchen and bath showrooms</span>
-                <span className="hover:text-gray-400 cursor-default">Bathroom showroom</span>
-                <span className="hover:text-gray-400 cursor-default">Cabinets nearby</span>
-                <span className="hover:text-gray-400 cursor-default">Countertops Duluth GA</span>
-                <span className="hover:text-gray-400 cursor-default">Granite Atlanta</span>
-            </div>
-        </div>
         
         <div className="border-t border-gray-800 pt-8 text-center text-xs flex flex-col md:flex-row justify-between items-center gap-4">
             <p>&copy; {new Date().getFullYear()} AGS Stones and Cabinets. All rights reserved.</p>

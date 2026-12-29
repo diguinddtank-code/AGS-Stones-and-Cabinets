@@ -29,7 +29,7 @@ export const serviceConversion: Record<string, ServiceConversion> = {
       { src: P + 'kitchen-vaulted-ceiling-wood-beams-quartz-island-atlanta.jpg', alt: 'Quartz kitchen island under a vaulted ceiling in Atlanta' }
     ],
     faqs: [
-      { q: 'How much do granite countertops cost in Atlanta?', a: 'Price depends on the stone level (rarity) and thickness. Because we fabricate in our own Duluth shop, factory-direct pricing starts as low as $35/sqft installed for Level 1 granite.' },
+      { q: 'How much do granite countertops cost in Atlanta?', a: 'Price depends on the stone level (rarity) and thickness. Because we fabricate in our own Duluth shop, factory-direct pricing usually runs $45 to $55/sqft installed for Level 1 granite, with some colors as low as $35.' },
       { q: 'What is the difference between quartz and granite?', a: 'Granite is natural stone cut from a quarry, and every slab is one of a kind. Quartz is engineered, non-porous and never needs sealing. We stock both in the showroom so you can compare them side by side.' },
       { q: 'Do I need to seal my quartz countertops?', a: 'No. Quartz is non-porous and does not need sealer. Natural stone like granite and quartzite is sealed at installation, and we give you care instructions at the final walkthrough.' },
       { q: 'How long does countertop installation take?', a: 'Once we have your template, fabrication typically takes 3-5 days. Installation in your home is usually done in one day, often within 4-6 hours.' },

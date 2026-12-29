@@ -44,6 +44,8 @@ function HomeClient() {
 
       <main className="flex-grow">
         <Hero />
+        {/* Pauses the HTML parser here so the hero paints before the rest of the page is laid out. */}
+        <script dangerouslySetInnerHTML={{ __html: '0' }} />
         <TrustBadges overlap />
         <WhyChooseUs />
         <DesignStudioTeaser />

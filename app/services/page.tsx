@@ -1,10 +1,11 @@
+import { og } from '@/lib/seo';
 import type { Metadata } from "next";
-import Script from "next/script";
 import ServicesClient from "../../components/ServicesClient";
 
 export const metadata: Metadata = {
   title: "Our Services | Granite, Quartz & Cabinets in Atlanta | AGS Stones",
   description: "Explore our full range of services including granite and quartz countertop fabrication, custom kitchen cabinets, and bathroom remodeling in Atlanta.",
+  ...og('/services', 'Our Services | Granite, Quartz & Cabinets in Atlanta | AGS Stones', 'Explore our full range of services including granite and quartz countertop fabrication, custom kitchen cabinets, and bathroom remodeling in Atlanta.'),
   alternates: {
     canonical: "https://www.agsstonefabricators.com/services",
   },
@@ -23,7 +24,8 @@ const servicesSchema = {
         "description": "Premium natural stone fabrication and installation for kitchens and bathrooms.",
         "provider": {
           "@type": "HomeAndConstructionBusiness",
-          "name": "AGS Stones"
+          "@id": "https://www.agsstonefabricators.com/#organization",
+          "name": "AGS Stones and Cabinets"
         }
       }
     },
@@ -36,7 +38,8 @@ const servicesSchema = {
         "description": "Durable, non-porous engineered quartz surfaces for modern homes.",
         "provider": {
           "@type": "HomeAndConstructionBusiness",
-          "name": "AGS Stones"
+          "@id": "https://www.agsstonefabricators.com/#organization",
+          "name": "AGS Stones and Cabinets"
         }
       }
     },
@@ -49,7 +52,8 @@ const servicesSchema = {
         "description": "High-quality semi-custom and custom cabinetry solutions tailored to your space.",
         "provider": {
           "@type": "HomeAndConstructionBusiness",
-          "name": "AGS Stones"
+          "@id": "https://www.agsstonefabricators.com/#organization",
+          "name": "AGS Stones and Cabinets"
         }
       }
     }
@@ -59,7 +63,7 @@ const servicesSchema = {
 export default function Page() {
   return (
     <>
-      <Script
+      <script
         id="services-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesSchema) }}

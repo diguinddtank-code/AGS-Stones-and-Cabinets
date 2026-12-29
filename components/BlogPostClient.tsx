@@ -49,7 +49,7 @@ export default function BlogPostClient({ slug }: { slug: string }) {
   if (!post) {
     return (
       <div className="min-h-screen flex flex-col font-sans relative bg-gray-50">
-        <Header />
+        <Header lightNav />
         <main className="flex-grow pt-36 pb-20 flex items-center justify-center">
           <div className="text-center bg-white p-10 rounded-3xl shadow-sm border border-gray-200 max-w-md mx-auto">
             <h1 className="text-3xl font-serif text-primary mb-3">Guide Not Found</h1>
@@ -77,7 +77,7 @@ export default function BlogPostClient({ slug }: { slug: string }) {
 
   return (
     <div className="min-h-screen flex flex-col font-sans relative bg-[#f8fafc]">
-      <Header />
+      <Header lightNav />
 
       <main className="flex-grow pt-28 md:pt-36 pb-24">
         <article className="container mx-auto px-4 md:px-6 max-w-4xl">

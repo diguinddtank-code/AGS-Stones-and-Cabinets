@@ -1,3 +1,4 @@
+import { GoogleGLogo } from './BrandLogos';
 import React, { useEffect, useRef, useState } from 'react';
 import { useDeferredHeroVideo, HOME_HERO_VIDEO, HOME_HERO_POSTER } from '@/lib/useDeferredHeroVideo';
 import Image from 'next/image';
@@ -111,7 +112,7 @@ const Hero: React.FC = () => {
   };
 
   return (
-    <section className="relative min-h-[100dvh] flex items-center justify-center bg-primary overflow-hidden py-24 lg:pt-32 lg:pb-24">
+    <section className="relative min-h-[100dvh] flex items-center justify-center bg-primary overflow-hidden pt-32 pb-24 lg:pb-24">
       <div 
         ref={bgRef}
         className="absolute inset-0 z-0 will-change-transform"
@@ -164,7 +165,7 @@ const Hero: React.FC = () => {
                 </div>
 
                 {/* UPDATED HEADLINE: Includes Cabinets & All Stones */}
-                <h1 className="text-4xl sm:text-5xl lg:text-5xl xl:text-6xl font-serif font-bold mb-6 md:mb-8 drop-shadow-xl leading-[1.15] tracking-tight text-white max-w-4xl mx-auto lg:mx-0 shadow-black/10">
+                <h1 className="text-[2.1rem] sm:text-5xl lg:text-5xl xl:text-6xl font-serif font-bold mb-6 md:mb-8 drop-shadow-xl leading-[1.15] tracking-tight text-white max-w-4xl mx-auto lg:mx-0 shadow-black/10">
                   Custom Cabinets & <br/>
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#eab308] via-[#fde047] to-[#eab308] drop-shadow-md">Granite, Quartz & Marble</span><br />
                   Countertops Near You
@@ -206,19 +207,13 @@ const Hero: React.FC = () => {
 
                 <div className="flex justify-center lg:justify-start">
                      <a 
-                        href="https://www.google.com/search?q=AGS+Stones+and+Cabinets"
+                        href="https://www.google.com/maps?cid=674708942226872560"
                         target="_blank"
                         rel="noopener noreferrer" 
                         className="inline-flex items-center gap-3 bg-black/40 hover:bg-black/50 backdrop-blur-md border border-white/15 rounded-full pr-5 pl-1.5 py-1.5 transition-all group hover:scale-[1.02] cursor-pointer"
                      >
                         <div className="w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-sm shrink-0">
-                             <Image 
-                                src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" 
-                                alt="Google Review" 
-                                className="w-5 h-5" 
-                                width={20}
-                                height={20}
-                             />
+                             <GoogleGLogo className="w-5 h-5" />
                         </div>
                         
                         <div className="flex flex-col justify-center">
@@ -231,7 +226,7 @@ const Hero: React.FC = () => {
                                 </div>
                             </div>
                             <p className="text-[10px] font-medium text-gray-300 leading-none mt-1 group-hover:text-white transition-colors">
-                                120+ Excellent Reviews
+                                Read our Google reviews
                             </p>
                         </div>
                      </a>
@@ -294,7 +289,7 @@ const Hero: React.FC = () => {
                             </div>
                             <input 
                                 type="text" 
-                                name="name" 
+                                name="name" autoComplete="name" 
                                 placeholder="Your Name" 
                                 className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-4 py-3.5 text-sm focus:ring-2 focus:ring-secondary focus:border-transparent outline-none transition-all" 
                                 required 
@@ -307,7 +302,7 @@ const Hero: React.FC = () => {
                             </div>
                             <input 
                                 type="tel" 
-                                name="phone" 
+                                name="phone" autoComplete="tel" 
                                 placeholder="Phone Number" 
                                 className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-4 py-3.5 text-sm focus:ring-2 focus:ring-secondary focus:border-transparent outline-none transition-all" 
                                 required 
@@ -320,7 +315,7 @@ const Hero: React.FC = () => {
                             </div>
                             <input 
                                 type="email" 
-                                name="email" 
+                                name="email" autoComplete="email" 
                                 placeholder="Email Address" 
                                 className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-4 py-3.5 text-sm focus:ring-2 focus:ring-secondary focus:border-transparent outline-none transition-all" 
                                 required 

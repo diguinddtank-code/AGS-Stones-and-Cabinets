@@ -34,7 +34,7 @@ const Faq: React.FC = () => {
           <div className="space-y-4">
             <FaqItem 
               question="How much do Granite countertops cost in Atlanta?" 
-              answer="Granite prices vary by level (rarity) and thickness. At AGS Stones in Duluth, we offer factory-direct pricing starting as low as $35/sqft installed for Level 1 granite. We service all of Metro Atlanta including Johns Creek, Alpharetta, and Roswell with competitive rates." 
+              answer="Granite prices vary by level (rarity) and thickness. At AGS Stones in Duluth, Level 1 granite usually runs $45 to $55/sqft installed, with some colors as low as $35, and Level 2 to 3 runs $60 to $85. We service all of Metro Atlanta including Johns Creek, Alpharetta, and Roswell with competitive rates." 
             />
             <FaqItem 
               question="Do you install Kitchen Cabinets near me?" 

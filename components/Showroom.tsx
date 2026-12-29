@@ -3,11 +3,7 @@
 import React, { useRef } from 'react';
 import Image from 'next/image';
 import { ArrowUpRight, MapPin, Phone } from 'lucide-react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+import { useMotion } from '@/lib/useMotion';
 
 const expect = [
   'Personal design consultation',
@@ -20,16 +16,15 @@ const expect = [
 // Hours and address match the LocalBusiness schema in app/layout.tsx.
 const hours = [
   { d: 'Mon – Fri', h: '8:00 – 6:00' },
-  { d: 'Saturday', h: '9:00 – 3:00' },
-  { d: 'Sunday', h: 'Closed' },
+  { d: 'Sat – Sun', h: 'Closed' },
 ];
 
-const MAPS = 'https://maps.google.com/?q=AGS+STONES+%26+CABINETS,+4579+Abbotts+Bridge+Rd+Suite+-10,+Duluth,+GA+30097,+United+States';
+const MAPS = 'https://www.google.com/maps?cid=674708942226872560';
 
 const Showroom: React.FC = () => {
   const root = useRef<HTMLElement>(null);
 
-  useGSAP(() => {
+  useMotion(({ gsap }) => {
     gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
       // photos drift at different speeds while the section passes
       gsap.fromTo('.sr-main-img', { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: true } });
@@ -38,7 +33,7 @@ const Showroom: React.FC = () => {
       gsap.from('.sr-li', { y: 18, opacity: 0, duration: 0.7, stagger: 0.07, ease: 'power3.out', scrollTrigger: { trigger: '.sr-list', start: 'top 85%', once: true } });
       gsap.from('.sr-rule', { scaleX: 0, transformOrigin: 'left', duration: 0.9, stagger: 0.07, ease: 'expo.out', scrollTrigger: { trigger: '.sr-list', start: 'top 85%', once: true } });
     });
-  }, { scope: root });
+  }, root);
 
   return (
     <section ref={root} id="showroom" data-expand className="relative overflow-hidden bg-[#10141a] py-16 text-white md:py-28">
@@ -59,7 +54,7 @@ const Showroom: React.FC = () => {
             {/* slab sample card */}
             <div className="sr-slab absolute -bottom-8 right-4 w-[38%] max-w-[230px] overflow-hidden rounded-xl shadow-2xl shadow-black/50 ring-1 ring-white/10 sm:right-8 lg:-right-8 lg:bottom-16">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/textures/stones/taj-mahal-swatch.jpg" alt="" className="aspect-[3/4] w-full object-cover" />
+              <img loading="lazy" decoding="async" src="/textures/stones/taj-mahal-swatch.webp" alt="" className="aspect-[3/4] w-full object-cover" />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-3">
                 <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-white/70">In stock</p>
                 <p className="font-serif text-sm text-white">Taj Mahal Quartzite</p>

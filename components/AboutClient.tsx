@@ -89,7 +89,7 @@ const AboutClient = () => {
         <section className="relative lg:min-h-[70vh] flex items-center justify-center overflow-hidden pt-36 pb-24 lg:pb-28">
           <div className="absolute inset-0 z-0">
             <Image 
-              src="https://kitchenandbathshop.com/wp-content/uploads/2020/11/5d7ff4ab763f7-scaled.jpg"
+              src="/images/hero/hero-kitchen-poster.jpg"
               alt="Sovereign Stone Fabrication Facility"
               className="w-full h-full object-cover opacity-35 scale-105"
               fill
@@ -428,7 +428,7 @@ const AboutClient = () => {
                       Plan Your Visit
                     </Link>
                     <a 
-                      href="https://maps.google.com/?q=AGS+STONES+%26+CABINETS,+4579+Abbotts+Bridge+Rd+Suite+-10,+Duluth,+GA+30097,+United+States" 
+                      href="https://www.google.com/maps?cid=674708942226872560" 
                       target="_blank" 
                       rel="noopener noreferrer"
                       className="text-xs uppercase tracking-widest text-[#dcdcdc] hover:text-white border-b border-white/20 hover:border-white transition-all pb-1 flex items-center justify-center gap-2"

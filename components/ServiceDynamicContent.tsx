@@ -1,10 +1,11 @@
 'use client';
 
+import { GOOGLE_PROFILE, MAP_EMBED } from '@/lib/business';
 import React, { useRef, useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
-import { useSearchParams } from 'next/navigation';
+import { useUrlParams } from '@/components/UrlParams';
 import { 
   Check, 
   Calendar, 
@@ -139,8 +140,8 @@ const neighborhoodNeighbors: Record<string, string[]> = {
   'buckhead': ['atlanta', 'sandy-springs', 'marietta']
 };
 
-export default function ServiceDynamicContent({ service, cityOverride }: { service: ServiceDetail; cityOverride?: string }) {
-    const searchParams = useSearchParams();
+export default function ServiceDynamicContent({ service, cityOverride, facts }: { service: ServiceDetail; cityOverride?: string; facts?: React.ReactNode }) {
+    const [searchParams, urlReader] = useUrlParams();
     const cityParam = searchParams.get('city') || searchParams.get('loc');
     
     const initialCity = cityOverride 
@@ -409,6 +410,7 @@ export default function ServiceDynamicContent({ service, cityOverride }: { servi
 
     return (
         <div ref={containerRef} className="relative bg-[#0a0a0a] text-white overflow-hidden selection:bg-secondary/30">
+            {urlReader}
             {/* Smooth Scroll Progress Bar */}
             <motion.div 
                 className="fixed top-0 left-0 right-0 h-1 bg-secondary z-50 origin-left"
@@ -439,38 +441,32 @@ export default function ServiceDynamicContent({ service, cityOverride }: { servi
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 xl:gap-14 items-center">
                         
                         {/* LEFT COLUMN: Monumental Headline & Authority (Home Style, Perfectly Proportioned) */}
-                        <motion.div 
-                            variants={staggerContainer}
-                            initial="hidden"
-                            animate="show"
-                            className="lg:col-span-7 text-center lg:text-left pt-1 sm:pt-2 lg:pt-0 px-1 sm:px-0"
+                        <div className="lg:col-span-7 text-center lg:text-left pt-1 sm:pt-2 lg:pt-0 px-1 sm:px-0"
                         >
                             {/* Geolocation Tag */}
-                            <motion.div variants={fadeInUp} className="inline-flex items-center gap-1.5 py-1 px-3 md:px-3.5 rounded-full border border-white/30 bg-black/40 backdrop-blur-md text-[10px] md:text-xs uppercase tracking-widest mb-2 lg:mb-2 [@media(min-height:850px)]:lg:mb-3 font-medium text-white shadow-sm mx-auto lg:mx-0">
+                            <div style={{ animationDelay: '0.00s' }} className="promo-rise inline-flex items-center gap-1.5 py-1 px-3 md:px-3.5 rounded-full border border-white/30 bg-black/40 backdrop-blur-md text-[10px] md:text-xs uppercase tracking-widest mb-2 lg:mb-2 [@media(min-height:850px)]:lg:mb-3 font-medium text-white  mx-auto lg:mx-0">
                                 <MapPin size={12} className="text-secondary fill-secondary" />
                                 <span>Serving {userCity}, Duluth & Metro Atlanta</span>
-                            </motion.div>
+                            </div>
                             
                             {/* Huge Monumental H1 (Optimized for all desktop heights) */}
-                            <motion.h1 
-                                variants={fadeInUp} 
-                                className="text-3xl sm:text-4xl lg:text-3xl xl:text-4xl 2xl:text-5xl [@media(min-height:850px)]:lg:text-4xl [@media(min-height:850px)]:xl:text-5xl [@media(min-height:950px)]:2xl:text-6xl font-serif font-bold mb-2 lg:mb-2 [@media(min-height:850px)]:lg:mb-3 drop-shadow-2xl leading-[1.12] tracking-tight text-white max-w-3xl mx-auto lg:mx-0 shadow-black/20"
+                            <h1 style={{ animationDelay: '0.08s' }} className="promo-rise text-3xl sm:text-4xl lg:text-3xl xl:text-4xl 2xl:text-5xl [@media(min-height:850px)]:lg:text-4xl [@media(min-height:850px)]:xl:text-5xl [@media(min-height:950px)]:2xl:text-6xl font-serif font-bold mb-2 lg:mb-2 [@media(min-height:850px)]:lg:mb-3 drop-shadow-2xl leading-[1.12] tracking-tight text-white max-w-3xl mx-auto lg:mx-0 shadow-black/20"
                             >
-                                Custom <br className="hidden sm:inline lg:hidden xl:inline" />
+                                {/^custom\b/i.test(service.title) ? null : <>Custom <br className="hidden sm:inline lg:hidden xl:inline" /></>}
                                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#eab308] via-[#fde047] to-[#eab308] drop-shadow-md">
                                     {service.title}
                                 </span>
                                 <br />
                                 in {userCity}
-                            </motion.h1>
+                            </h1>
 
                             {/* Subtitle */}
-                            <motion.p variants={fadeInUp} className="text-xs sm:text-sm lg:text-xs xl:text-sm [@media(min-height:850px)]:lg:text-sm [@media(min-height:950px)]:xl:text-base text-white/90 mb-2.5 lg:mb-2.5 [@media(min-height:850px)]:lg:mb-4 max-w-xl mx-auto lg:mx-0 font-light leading-relaxed drop-shadow-md">
+                            <p style={{ animationDelay: '0.16s' }} className="promo-rise text-xs sm:text-sm lg:text-xs xl:text-sm [@media(min-height:850px)]:lg:text-sm [@media(min-height:950px)]:xl:text-base text-white/90 mb-2.5 lg:mb-2.5 [@media(min-height:850px)]:lg:mb-4 max-w-xl mx-auto lg:mx-0 font-normal leading-relaxed drop-shadow-md">
                                 Factory-direct stone fabrication & custom cabinetry in Duluth. Save 20–30% with zero retail middlemen & 5-day installation turnaround.
-                            </motion.p>
+                            </p>
 
                             {/* Value Bullets (Desktop) */}
-                            <motion.div variants={fadeInUp} className="hidden lg:flex flex-col gap-1.5 lg:gap-1.5 [@media(min-height:850px)]:lg:gap-2 mb-3 lg:mb-3 [@media(min-height:850px)]:lg:mb-4 text-white drop-shadow-md">
+                            <div style={{ animationDelay: '0.24s' }} className="promo-rise hidden lg:flex flex-col gap-1.5 lg:gap-1.5 [@media(min-height:850px)]:lg:gap-2 mb-3 lg:mb-3 [@media(min-height:850px)]:lg:mb-4 text-white drop-shadow-md">
                                 <div className="flex items-center gap-2.5">
                                     <div className="bg-secondary/20 p-1 rounded-full backdrop-blur-sm border border-white/10 shrink-0">
                                         <CheckCircle2 className="text-secondary" size={14} />
@@ -489,10 +485,10 @@ export default function ServiceDynamicContent({ service, cityOverride }: { servi
                                     </div>
                                     <span className="font-semibold text-xs xl:text-sm">Free In-Home Laser Templating & Digital Layout</span>
                                 </div>
-                            </motion.div>
+                            </div>
 
                             {/* CTAs and Direct Click-to-Call */}
-                            <motion.div variants={fadeInUp} className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-2.5 lg:mb-2.5 [@media(min-height:850px)]:lg:mb-4">
+                            <div style={{ animationDelay: '0.32s' }} className="promo-rise flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-2.5 lg:mb-2.5 [@media(min-height:850px)]:lg:mb-4">
                                 <a 
                                     href="tel:4049524534"
                                     onClick={() => {
@@ -516,12 +512,12 @@ export default function ServiceDynamicContent({ service, cityOverride }: { servi
                                 >
                                     Get Free Estimate <ArrowRight size={15} />
                                 </button>
-                            </motion.div>
+                            </div>
 
                             {/* Official Google 5.0 Star Reviews Badge */}
-                            <motion.div variants={fadeInUp} className="flex justify-center lg:justify-start pt-0.5 lg:pt-0.5 [@media(min-height:850px)]:lg:pt-1">
+                            <div style={{ animationDelay: '0.40s' }} className="promo-rise flex justify-center lg:justify-start pt-0.5 lg:pt-0.5 [@media(min-height:850px)]:lg:pt-1">
                                 <a 
-                                    href="https://www.google.com/search?q=AGS+Stones+and+Cabinets"
+                                    href={GOOGLE_PROFILE}
                                     target="_blank"
                                     rel="noopener noreferrer" 
                                     className="inline-flex items-center gap-2.5 bg-black/40 hover:bg-black/50 backdrop-blur-md border border-white/15 rounded-full pr-4 pl-1.5 py-1 transition-all group hover:scale-[1.02] cursor-pointer"
@@ -545,19 +541,15 @@ export default function ServiceDynamicContent({ service, cityOverride }: { servi
                                             </div>
                                         </div>
                                         <p className="text-[9px] font-medium text-gray-300 leading-none mt-0.5 group-hover:text-white transition-colors">
-                                            120+ Excellent Reviews
+                                            Read our Google reviews
                                         </p>
                                     </div>
                                 </a>
-                            </motion.div>
-                        </motion.div>
+                            </div>
+                        </div>
 
                         {/* RIGHT COLUMN: Compact & Elegant Quick Quote Card (Guaranteed to Fit All Screens) */}
-                        <motion.div 
-                            initial={{ opacity: 0, y: 30 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.8, delay: 0.2 }}
-                            className="lg:col-span-5 w-full relative flex lg:justify-end"
+                        <div style={{ animationDelay: '0.2s' }} className="promo-rise lg:col-span-5 w-full relative flex lg:justify-end"
                         >
                             <div className="relative w-full max-w-[390px] lg:max-w-[420px] xl:max-w-[440px] mx-auto lg:mr-0">
                                 {/* Floating Guarantee Badge */}
@@ -766,7 +758,7 @@ export default function ServiceDynamicContent({ service, cityOverride }: { servi
                                 )}
                             </div>
                         </div>
-                    </motion.div>
+                    </div>
 
                     </div>
                 </div>
@@ -781,7 +773,7 @@ export default function ServiceDynamicContent({ service, cityOverride }: { servi
                 </div>
             </section>
 
-            <ServiceConversionBlock service={service} />
+            <ServiceConversionBlock service={service} facts={facts} />
 
             {/* The Desire / Overview Section */}
             <section className={`py-20 md:py-32 relative bg-white text-gray-900 overflow-hidden ${
@@ -789,6 +781,7 @@ export default function ServiceDynamicContent({ service, cityOverride }: { servi
                     ? "border-t border-gray-100 z-10" 
                     : "relative z-20 -mt-8 sm:-mt-10 md:-mt-14 bg-gradient-to-b from-[#fbfbfc] via-white to-white rounded-t-[2.25rem] sm:rounded-t-[3.25rem] lg:rounded-t-[4.25rem] shadow-[0_-25px_60px_-15px_rgba(0,0,0,0.45),0_-8px_24px_-6px_rgba(0,0,0,0.25)] border-t border-white/40 pt-10"
             }`}>
+                {!serviceConversion[service.slug] && facts && <div className="-mt-20 mb-16 md:-mt-32 md:mb-24">{facts}</div>}
                 <div className="container mx-auto px-4 max-w-7xl">
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 lg:items-center">
                         
@@ -1030,7 +1023,7 @@ export default function ServiceDynamicContent({ service, cityOverride }: { servi
                                     Duluth, GA 30097, United States
                                 </p>
                                 <a 
-                                    href="https://maps.google.com/?q=AGS+STONES+%26+CABINETS,+4579+Abbotts+Bridge+Rd+Suite+-10,+Duluth,+GA+30097,+United+States" 
+                                    href="https://www.google.com/maps?cid=674708942226872560" 
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="group relative overflow-hidden bg-primary text-white font-bold py-4 px-8 md:py-5 md:px-10 rounded-full transition-all duration-500 hover:shadow-xl inline-flex items-center justify-center gap-3"
@@ -1140,7 +1133,7 @@ export default function ServiceDynamicContent({ service, cityOverride }: { servi
                                 Currently scheduling in these areas
                             </div>
                             <iframe 
-                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d105955.0270034237!2d-84.34914101150428!3d34.02059363574005!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88f598c467657571%3A0x6762332675667676!2s4579%20Abbotts%20Bridge%20Rd%20Suite%20-10%2C%20Duluth%2C%20GA%2030097!5e0!3m2!1sen!2sus!4v1709867543210!5m2!1sen!2sus" 
+                                src={MAP_EMBED} 
                                 width="100%" 
                                 height="100%" 
                                 style={{ border: 0 }} 

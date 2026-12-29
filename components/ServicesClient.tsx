@@ -51,7 +51,7 @@ const ServicesClient = () => {
         <section className="relative min-h-0 lg:min-h-[70vh] flex flex-col justify-start lg:justify-center items-center overflow-hidden pt-36 pb-20 sm:pt-40 sm:pb-24 lg:pt-36 lg:pb-28">
           <div className="absolute inset-0 z-0">
             <Image 
-              src="https://kitchenandbathshop.com/wp-content/uploads/2020/11/5d7ff4ab763f7-scaled.jpg"
+              src="/images/hero/hero-kitchen-poster.jpg"
               alt="Sovereign Stone Fabrication Facility"
               className="w-full h-full object-cover opacity-35 scale-105 filter brightness-50 contrast-120"
               fill
@@ -364,7 +364,7 @@ const ServicesClient = () => {
                         <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                         No Wait ({currentTime || "Open Custom"})
                       </p>
-                      <p className="text-gray-400 font-light">Walk-Ins Welcome • Mon - Sat</p>
+                      <p className="text-gray-400 font-light">Walk-Ins Welcome • Mon - Fri</p>
                     </div>
                   </div>
 

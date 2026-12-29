@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { services } from '@/lib/servicesData';
 import { blogContent } from '@/lib/blogData';
+import { PRICES_UPDATED } from '@/lib/business';
 
 // Canonical host. Hardcoded on purpose so an env var can never put the
 // non-www host into the sitemap or robots.txt.
@@ -9,6 +10,8 @@ const baseUrl = 'https://www.agsstonefabricators.com';
 const locations = ['atlanta', 'duluth', 'alpharetta', 'roswell', 'johns-creek', 'suwanee', 'marietta', 'sandy-springs', 'buckhead'];
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  // lastModified is given only where the real date is known: Google ignores
+  // the field on sites that stamp every page with today's date.
   // Static Routes
   const staticPages = [
     '',
@@ -19,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/privacy-policy',
     '/quote',
     '/services',
+    '/countertop-prices',
     '/showroom',
     '/projects',
     '/kitchen-design',
@@ -27,7 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticRoutes: MetadataRoute.Sitemap = staticPages.map((route) => ({
     url: `${baseUrl}${route}`,
-    lastModified: new Date(),
+    ...(route === '/countertop-prices' ? { lastModified: new Date(PRICES_UPDATED) } : {}),
     changeFrequency: route === '' ? 'weekly' : 'monthly',
     priority: route === '' ? 1 : 0.8,
   }));
@@ -35,7 +39,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Dynamic Service Routes
   const serviceRoutes: MetadataRoute.Sitemap = services.map((service) => ({
     url: `${baseUrl}/services/${service.slug}`,
-    lastModified: new Date(),
     changeFrequency: 'weekly',
     priority: 0.9,
   }));
@@ -59,7 +62,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     localServicePrefixes.forEach((prefix) => {
       locationRoutes.push({
         url: `${baseUrl}/${prefix}-${city}-ga`,
-        lastModified: new Date(),
         changeFrequency: 'monthly',
         priority: 0.85,
       });
@@ -69,7 +71,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Blog Routes with High SEO Priority
   const blogRoutes: MetadataRoute.Sitemap = Object.keys(blogContent).map((slug) => ({
     url: `${baseUrl}/blog/${slug}`,
-    lastModified: new Date(),
+    lastModified: new Date(blogContent[slug].modifiedDate || blogContent[slug].date),
     changeFrequency: 'weekly',
     priority: 0.85,
   }));

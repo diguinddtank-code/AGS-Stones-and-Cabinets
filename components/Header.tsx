@@ -88,7 +88,7 @@ const Header: React.FC<HeaderProps> = ({ lightNav = false }) => {
             {/* LOGO (Visible on Mobile & Desktop) */}
             <Link href="/" prefetch={false} className="block group z-50 relative" aria-label="AGS Stones Home">
                <Image 
-                src="https://i.imgur.com/B0ZaBpN.png" 
+                src="/images/brand/ags-logo.png" 
                 alt="AGS Stones and Cabinets Logo" 
                 className={`h-10 md:h-12 w-auto transition-all duration-300 ${
                   isScrolled || lightNav

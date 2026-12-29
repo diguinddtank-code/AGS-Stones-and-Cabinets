@@ -8,12 +8,19 @@ import Footer from '../Footer';
 import Configurator from './Configurator';
 
 const compare = [
-  { k: 'What it is', quartz: 'Engineered: about 93% quartz bound with resin', quartzite: '100% natural metamorphic stone', granite: '100% natural igneous stone' },
-  { k: 'Look', quartz: 'Consistent veining, wide color range', quartzite: 'Marble-like movement, every slab unique', granite: 'Speckled or swirled crystals' },
-  { k: 'Maintenance', quartz: 'No sealing needed', quartzite: 'Seal once a year', granite: 'Seal every 1–2 years' },
-  { k: 'Heat', quartz: 'Use trivets', quartzite: 'Very heat resistant', granite: 'Very heat resistant' },
-  { k: 'Price level', quartz: '$$ – $$$', quartzite: '$$$ – $$$$', granite: '$ – $$' },
+  { k: 'What it is', quartz: 'Engineered: about 93% quartz bound with resin', quartzite: '100% natural metamorphic stone', granite: '100% natural igneous stone', marble: '100% natural metamorphic limestone' },
+  { k: 'Look', quartz: 'Consistent veining, wide color range', quartzite: 'Marble-like movement, every slab unique', granite: 'Speckled or swirled crystals', marble: 'Soft ground with flowing veins' },
+  { k: 'Maintenance', quartz: 'No sealing needed', quartzite: 'Seal once a year', granite: 'Seal every 1–2 years', marble: 'Seal regularly; acids can etch it' },
+  { k: 'Heat', quartz: 'Use trivets', quartzite: 'Very heat resistant', granite: 'Very heat resistant', marble: 'Heat tolerant, use trivets' },
+  { k: 'Price level', quartz: '$$ – $$$', quartzite: '$$$ – $$$$', granite: '$ – $$', marble: '$$ – $$$$' },
 ];
+
+const kinds = [
+  { key: 'quartz', label: 'Quartz', stone: 'calacatta-gold' },
+  { key: 'quartzite', label: 'Quartzite', stone: 'taj-mahal' },
+  { key: 'granite', label: 'Granite', stone: 'colonial-white' },
+  { key: 'marble', label: 'Marble', stone: 'arabescato' },
+] as const;
 
 const steps = [
   { icon: PencilRuler, title: 'Design it here', text: 'Choose a layout, your stone, cabinet colors and details. Send it to us in one click.' },
@@ -38,6 +45,9 @@ export default function KitchenDesignClient() {
     <div className="flex min-h-screen flex-col font-sans">
       <Header lightNav />
       <main className="flex-grow pt-[var(--kd-header,96px)]">
+        <h1 className="sr-only">3D Kitchen Design Studio: try countertops and cabinets online</h1>
+        {/* the furniture file downloads alongside the 3D code instead of after it */}
+        <link rel="preload" as="fetch" href="/models/kitchen-parts.glb" crossOrigin="anonymous" fetchPriority="low" />
         <Configurator />
 
         {/* how it works */}
@@ -62,23 +72,26 @@ export default function KitchenDesignClient() {
         <section className="bg-[#f5f3ef] py-16 md:py-24">
           <div className="container mx-auto max-w-6xl px-4">
             <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-secondary">Stone guide</p>
-            <h2 className="mt-2 font-serif text-3xl font-bold text-primary md:text-4xl">Quartz, quartzite or granite?</h2>
-            <p className="mt-3 max-w-2xl text-stone-600">All three make a beautiful, long-lasting countertop. Here is how they compare.</p>
+            <h2 className="mt-2 font-serif text-3xl font-bold text-primary md:text-4xl">Quartz, quartzite, granite or marble?</h2>
+            <p className="mt-3 max-w-2xl text-stone-600">All four make a beautiful, long-lasting countertop. Here is how they compare.</p>
             <div className="mt-10 overflow-x-auto rounded-3xl bg-white shadow-sm ring-1 ring-stone-200">
-              <table className="w-full min-w-[640px] text-left text-sm">
+              <table className="w-full min-w-[820px] text-left text-sm">
                 <thead>
                   <tr className="border-b border-stone-200 text-primary">
                     <th className="p-5 font-sans text-xs font-bold uppercase tracking-wider text-stone-400" />
-                    {['Quartz', 'Quartzite', 'Granite'].map((h) => <th key={h} className="p-5 font-serif text-lg font-semibold">{h}</th>)}
+                    {kinds.map((k) => (
+                      <th key={k.key} scope="col" className="p-5 font-serif text-lg font-semibold">
+                        <span aria-hidden="true" className="mb-3 block h-16 rounded-xl bg-cover bg-center" style={{ backgroundImage: `url(/textures/stones/${k.stone}-swatch.webp)` }} />
+                        {k.label}
+                      </th>
+                    ))}
                   </tr>
                 </thead>
                 <tbody>
                   {compare.map((r) => (
                     <tr key={r.k} className="border-b border-stone-100 last:border-0">
                       <td className="p-5 text-xs font-bold uppercase tracking-wider text-stone-400">{r.k}</td>
-                      <td className="p-5 text-stone-700">{r.quartz}</td>
-                      <td className="p-5 text-stone-700">{r.quartzite}</td>
-                      <td className="p-5 text-stone-700">{r.granite}</td>
+                      {kinds.map((k) => <td key={k.key} className="p-5 text-stone-700">{r[k.key]}</td>)}
                     </tr>
                   ))}
                 </tbody>

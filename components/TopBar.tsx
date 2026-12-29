@@ -28,7 +28,7 @@ const TopBar = () => {
         <div className="flex items-center gap-2">
           <span className="text-zinc-200">Factory Direct Pricing</span>
           <span className="w-1 h-1 rounded-full bg-zinc-700 hidden sm:block" />
-          <span className="hidden sm:inline text-zinc-200">Save up to 70%</span>
+          <span className="hidden sm:inline text-zinc-200">Save 20–30%</span>
           <span className="w-1 h-1 rounded-full bg-zinc-700" />
           <span className="text-red-500 font-medium">Ends {promoDate || 'Soon'}</span>
         </div>

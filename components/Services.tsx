@@ -4,12 +4,8 @@ import React, { useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
+import { useMotion } from '@/lib/useMotion';
 import { services } from '@/lib/servicesData';
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 // Editorial index of services. On pointer devices a photo of the hovered
 // service follows the cursor; on touch each row carries its own thumbnail.
@@ -18,7 +14,7 @@ const Services: React.FC = () => {
   const preview = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<number | null>(null);
 
-  const { contextSafe } = useGSAP(() => {
+  const run = useMotion(({ gsap }) => {
     const mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       gsap.utils.toArray<HTMLElement>('.svc-row').forEach((row, i) => {
@@ -39,23 +35,24 @@ const Services: React.FC = () => {
       window.addEventListener('scroll', onScroll, { passive: true });
       return () => window.removeEventListener('scroll', onScroll);
     });
-  }, { scope: root });
+  }, root);
 
-  const move = contextSafe((e: React.PointerEvent) => {
+  const move = (e: React.PointerEvent) => {
     const el = preview.current;
     if (!el || !root.current || e.pointerType !== 'mouse') return;
     const r = root.current.getBoundingClientRect();
-    gsap.to(el, { x: e.clientX - r.left, y: e.clientY - r.top, duration: 0.6, ease: 'power3.out', overwrite: 'auto' });
-  });
-  const enter = contextSafe((i: number, e: React.PointerEvent) => {
+    const x = e.clientX - r.left, y = e.clientY - r.top;
+    run(({ gsap }) => { gsap.to(el, { x, y, duration: 0.6, ease: 'power3.out', overwrite: 'auto' }); });
+  };
+  const enter = (i: number, e: React.PointerEvent) => {
     if (e.pointerType !== 'mouse') return;
     setActive(i);
-    gsap.to(preview.current, { scale: 1, opacity: 1, rotate: (i % 2 ? 2 : -2), duration: 0.5, ease: 'expo.out' });
-  });
-  const leave = contextSafe(() => {
+    run(({ gsap }) => { gsap.to(preview.current, { scale: 1, opacity: 1, rotate: (i % 2 ? 2 : -2), duration: 0.5, ease: 'expo.out' }); });
+  };
+  const leave = () => {
     setActive(null);
-    gsap.to(preview.current, { scale: 0.6, opacity: 0, rotate: 0, duration: 0.4, ease: 'power3.in' });
-  });
+    run(({ gsap }) => { gsap.to(preview.current, { scale: 0.6, opacity: 0, rotate: 0, duration: 0.4, ease: 'power3.in' }); });
+  };
 
   return (
     <section ref={root} id="services" onPointerMove={move} className="relative overflow-hidden bg-white py-16 md:py-28">

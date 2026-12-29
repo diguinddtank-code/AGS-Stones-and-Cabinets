@@ -1,10 +1,11 @@
+import { og } from '@/lib/seo';
 import type { Metadata } from "next";
-import Script from "next/script";
 import FaqClient from "../../components/FaqClient";
 
 export const metadata: Metadata = {
   title: "Frequently Asked Questions | Granite & Cabinet Installation | AGS Stones",
   description: "Find answers to common questions about granite countertops, quartz installation, cabinet refacing, and more. AGS Stones is here to help.",
+  ...og('/faq', 'Frequently Asked Questions | Granite & Cabinet Installation | AGS Stones', 'Find answers to common questions about granite countertops, quartz installation, cabinet refacing, and more. AGS Stones is here to help.'),
   alternates: {
     canonical: "https://www.agsstonefabricators.com/faq",
   },
@@ -19,7 +20,7 @@ const faqSchema = {
       "name": "How much do Granite countertops cost in Atlanta?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Granite prices vary by level (rarity) and thickness. At AGS Stones in Duluth, we offer factory-direct pricing starting as low as $35/sqft installed for Level 1 granite. We service all of Metro Atlanta including Johns Creek, Alpharetta, and Roswell with competitive rates."
+        "text": "Granite prices vary by level (rarity) and thickness. At AGS Stones in Duluth, Level 1 granite usually runs $45 to $55/sqft installed, with some colors as low as $35, and Level 2 to 3 runs $60 to $85. We service all of Metro Atlanta including Johns Creek, Alpharetta, and Roswell with competitive rates."
       }
     },
     {
@@ -68,7 +69,7 @@ const faqSchema = {
 export default function Page() {
   return (
     <>
-      <Script
+      <script
         id="faq-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}

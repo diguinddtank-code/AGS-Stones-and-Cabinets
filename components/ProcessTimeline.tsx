@@ -3,11 +3,7 @@
 import React, { useRef } from 'react';
 import Image from 'next/image';
 import { Check, ShieldCheck } from 'lucide-react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+import { useMotion } from '@/lib/useMotion';
 
 interface Step {
   id: number;
@@ -25,7 +21,7 @@ const steps: Step[] = [
     title: "Consultation",
     subtitle: "Day 1",
     description: "Visit our showroom or schedule an in-home estimate. We help you select the perfect slab and finalize the design details.",
-    image: "https://i.imgur.com/RnEnmeO.png",
+    image: "/images/brand/process-consultation.webp",
     details: [
       "Free design consultation with our stone experts",
       "Walk-through of our slab yard (500+ options)",
@@ -38,7 +34,7 @@ const steps: Step[] = [
     title: "Laser Templating",
     subtitle: "Day 2-3",
     description: "Our technicians visit your home with advanced digital laser systems to measure your cabinets with 1/16\" precision. No manual errors.",
-    image: "https://i.imgur.com/2o8eFqx.png",
+    image: "/images/brand/process-laser-templating.webp",
     details: [
       "Digital Laser Template (LT-2D3D) for exact fit",
       "Review of seam locations and overhangs",
@@ -51,7 +47,7 @@ const steps: Step[] = [
     title: "CNC Fabrication",
     subtitle: "Day 4",
     description: "Your stone is cut using waterjet technology at our Duluth facility. We layout the veins perfectly before the first cut is made.",
-    image: "https://i.imgur.com/CpVRozW.png",
+    image: "/images/brand/process-cnc-fabrication.webp",
     details: [
       "Digital slab layout for vein matching (Flow optimization)",
       "High-precision Waterjet and Bridge Saw cutting",
@@ -64,7 +60,7 @@ const steps: Step[] = [
     title: "Clean Installation",
     subtitle: "Day 5",
     description: "We treat your home with respect. Our team covers your floors and furniture before bringing in a single tool. Installation typically takes just 4-6 hours.",
-    image: "https://i.imgur.com/oHj79ZL.png",
+    image: "/images/brand/process-installation.webp",
     badge: "No-Mess Guarantee",
     details: [
       "Floor protection runners and dust containment",
@@ -78,7 +74,7 @@ const steps: Step[] = [
     title: "Final Inspection",
     subtitle: "Completion",
     description: "We seal your stone and perform a final walkthrough with you to ensure every detail meets our 5-star standard.",
-    image: "https://i.imgur.com/4MQSwFE.png",
+    image: "/images/brand/process-final-inspection.webp",
     details: [
       "Application of premium stone sealer (15-year protection)",
       "Client walkthrough and satisfaction checklist",
@@ -96,7 +92,7 @@ const ProcessTimeline: React.FC = () => {
   const pin = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLOListElement>(null);
 
-  useGSAP(() => {
+  useMotion(({ gsap }) => {
     const mm = gsap.matchMedia();
     mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
       const t = track.current!;
@@ -133,7 +129,7 @@ const ProcessTimeline: React.FC = () => {
         gsap.from(s.querySelectorAll('.pt-m'), { y: 28, opacity: 0, stagger: 0.07, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: s, start: 'top 80%', once: true } });
       });
     });
-  }, { scope: root });
+  }, root);
 
   return (
     <section ref={root} data-no-motion data-expand className="relative bg-[#10141a] text-white">
@@ -143,8 +139,8 @@ const ProcessTimeline: React.FC = () => {
           <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
               <p className="mb-5 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.24em] text-secondary">
-                <span className="h-px w-8 bg-secondary" /> Transparent Process
-              </p>
+              <span className="h-px w-8 bg-secondary" /> Transparent Process
+            </p>
               <h2 className="font-serif text-[2.3rem] font-medium leading-[1.05] sm:text-5xl lg:text-[3.6rem]">
                 Template to install<br className="hidden sm:block" /> in about five days.
               </h2>

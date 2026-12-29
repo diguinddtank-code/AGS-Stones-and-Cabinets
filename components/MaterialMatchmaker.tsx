@@ -1,13 +1,9 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, Box } from 'lucide-react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+import { useMotion } from '@/lib/useMotion';
 
 type MaterialType = 'quartz' | 'quartzite' | 'granite' | 'marble';
 
@@ -26,28 +22,28 @@ interface MaterialData {
 const materials: MaterialData[] = [
   {
     id: 'quartz', name: 'Quartz', tagline: 'Modern and zero-maintenance', origin: 'Engineered stone',
-    slab: '/textures/stones/calacatta-gold.jpg', slabName: 'Calacatta Gold',
+    slab: '/textures/stones/calacatta-gold-1280.webp', slabName: 'Calacatta Gold',
     stats: { heat: 60, scratch: 80, stain: 95, maintenance: 100 },
     pros: ['Non-porous, never needs sealing', 'Consistent color and pattern', 'Antibacterial surface', 'Stain resistant', 'Wide range of modern styles'],
     bestFor: 'Busy family kitchens and baths',
   },
   {
     id: 'quartzite', name: 'Quartzite', tagline: 'The beauty of marble, the strength of granite', origin: 'Natural · Brazil',
-    slab: '/textures/stones/taj-mahal.jpg', slabName: 'Taj Mahal',
+    slab: '/textures/stones/taj-mahal-1280.webp', slabName: 'Taj Mahal',
     stats: { heat: 100, scratch: 95, stain: 70, maintenance: 70 },
     pros: ['Harder than glass', 'Natural stone movement', 'UV resistant', 'Excellent heat resistance', 'Rare, exotic patterns'],
     bestFor: 'Luxury, high-end kitchens',
   },
   {
     id: 'granite', name: 'Granite', tagline: 'Built to take anything', origin: 'Natural · Worldwide',
-    slab: '/textures/stones/black-galaxy.jpg', slabName: 'Black Galaxy',
+    slab: '/textures/stones/black-galaxy-1280.webp', slabName: 'Black Galaxy',
     stats: { heat: 100, scratch: 90, stain: 75, maintenance: 80 },
     pros: ['Hot pans are fine', 'One-of-a-kind patterns', 'High resale value', 'Scratch resistant', 'UV resistant, great outdoors'],
     bestFor: 'High-traffic and outdoor kitchens',
   },
   {
     id: 'marble', name: 'Marble', tagline: 'Timeless luxury', origin: 'Natural · Italy',
-    slab: '/textures/stones/statuario.jpg', slabName: 'Statuario look',
+    slab: '/textures/stones/arabescato-1280.webp', slabName: 'Arabescato',
     stats: { heat: 90, scratch: 40, stain: 40, maintenance: 40 },
     pros: ['Unmatched natural beauty', 'Stays cool, perfect for baking', 'Classic elegance', 'Unique veining in every slab', 'Premium luxury appeal'],
     bestFor: 'Primary baths and fireplaces',
@@ -73,35 +69,40 @@ const Rating = ({ value }: { value: number }) => {
   );
 };
 
+const useSafeLayoutEffect = typeof window === 'undefined' ? React.useEffect : useLayoutEffect;
+
 const MaterialMatchmaker: React.FC = () => {
   const root = useRef<HTMLElement>(null);
   const [idx, setIdx] = useState(0);
   const [prev, setPrev] = useState<number | null>(null);
   const m = materials[idx];
 
-  const { contextSafe } = useGSAP(() => {
+  const run = useMotion(({ gsap }) => {
     gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
       gsap.from('.mm-tab', { yPercent: 100, opacity: 0, duration: 0.8, stagger: 0.06, ease: 'power3.out', scrollTrigger: { trigger: '.mm-tabs', start: 'top 85%', once: true } });
     });
-  }, { scope: root });
+  }, root);
 
   // new slab wipes in over the previous one; copy and ratings re-enter
-  useGSAP(() => {
+  useSafeLayoutEffect(() => {
     if (prev === null) return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) return;
+    run(({ gsap }) => {
     gsap.fromTo('.mm-slab-new', { clipPath: 'inset(0% 0% 0% 100%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.9, ease: 'expo.inOut' });
     gsap.fromTo('.mm-slab-new img', { scale: 1.12 }, { scale: 1, duration: 1.4, ease: 'expo.out' });
     // fromTo with explicit end values so rapid clicks never leave copy half-faded
     gsap.fromTo('.mm-copy > *', { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.05, ease: 'power3.out', overwrite: true });
     gsap.fromTo('.mm-seg', { scaleX: 0 }, { scaleX: 1, transformOrigin: 'left', duration: 0.35, stagger: 0.015, ease: 'power2.out', delay: 0.15, overwrite: true });
-  }, { scope: root, dependencies: [idx] });
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [idx]);
 
-  const choose = contextSafe((i: number) => {
+  const choose = (i: number) => {
     if (i === idx) return;
     setPrev(idx);
     setIdx(i);
-  });
+  };
 
   return (
     <section ref={root} className="relative z-30 bg-[#faf8f5] py-16 md:py-28">
@@ -141,11 +142,11 @@ const MaterialMatchmaker: React.FC = () => {
             <div className="relative aspect-[2/1] overflow-hidden rounded-2xl bg-stone-200 shadow-[0_30px_60px_-30px_rgba(15,23,42,.45)] ring-1 ring-black/5 lg:aspect-[4/3]">
               {prev !== null && (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={materials[prev].slab} alt="" className="absolute inset-0 h-full w-full object-cover" />
+                <img decoding="async" src={materials[prev].slab} alt="" className="absolute inset-0 h-full w-full object-cover" />
               )}
               <div key={m.id} className="mm-slab-new absolute inset-0">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={m.slab} alt={`${m.slabName} ${m.name} slab`} className="h-full w-full object-cover" />
+                <img loading="lazy" decoding="async" src={m.slab} alt={`${m.slabName} ${m.name} slab`} className="h-full w-full object-cover" />
               </div>
               <div className="absolute bottom-0 left-0 right-0 flex items-end justify-between bg-gradient-to-t from-black/45 to-transparent p-4 text-white md:p-5">
                 <span><span className="block text-[10px] font-bold uppercase tracking-[0.2em] text-white/70">Shown</span><span className="font-serif text-lg">{m.slabName}</span></span>
